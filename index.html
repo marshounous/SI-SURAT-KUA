@@ -136,39 +136,53 @@
     /* Print Styles: Hanya mencetak lembar surat secara presisi */
 @media print {
   @page {
-    size: auto;
     margin: 0;
   }
 
   body {
-    background: #fff !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  .no-print,
-  #print-wrapper > :not(#surat-canvas) {
+  .no-print {
     display: none !important;
   }
 
   #print-wrapper {
+    display: block !important;
+    position: static !important;
     width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
     padding: 0 !important;
     margin: 0 !important;
-    overflow: visible !important;
+    background: #ffffff !important;
   }
 
   #surat-canvas {
-    margin: 0 auto !important;
+    box-sizing: border-box !important;
     box-shadow: none !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    max-width: none !important;
   }
 
   #surat-canvas.paper-f4 {
     width: 215mm !important;
+    min-height: 330mm !important;
   }
 
   #surat-canvas.paper-a4 {
     width: 210mm !important;
+    min-height: 297mm !important;
   }
-} 
+
+  .surat-table th {
+    background-color: transparent !important;
+    -webkit-print-color-adjust: exact;
+  }
+}
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
