@@ -581,9 +581,6 @@
             <button type="button" onclick="saveToArchive()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition">
               <i class="fa-solid fa-floppy-disk"></i> Simpan Arsip
             </button>
-            <button type="button" onclick="exportToWord()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition shadow-xs">
-              <i class="fa-solid fa-file-word"></i> Word (.doc)
-            </button>
             <button type="button" id="btn-download-pdf" onclick="downloadPdfSurat()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
               <i class="fa-solid fa-file-pdf"></i> <span>PDF</span>
             </button>
@@ -939,9 +936,6 @@
           <button type="button" id="btn-merge-masuk-pdf" onclick="downloadMergedSuratMasukPdf()" class="hidden flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-red-600 text-white hover:bg-red-700 transition shadow-xs">
             <i class="fa-solid fa-object-group"></i> Gabungkan PDF Surat Masuk (<span id="rekap-pdf-count">0</span> File)
           </button>
-          <button type="button" onclick="exportRekapToWord()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition shadow-xs">
-            <i class="fa-solid fa-file-word"></i> Unduh Word Rekap
-          </button>
           <button type="button" onclick="downloadRekapPdf()" id="btn-rekap-pdf" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
             <i class="fa-solid fa-file-pdf"></i> Unduh PDF Rekap
           </button>
@@ -1112,9 +1106,6 @@
           <div class="flex items-center gap-2 flex-wrap">
             <button type="button" onclick="saveLckbDraft()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition">
               <i class="fa-solid fa-floppy-disk"></i> Simpan LCKB
-            </button>
-            <button type="button" onclick="exportLckbToWord()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition shadow-xs">
-              <i class="fa-solid fa-file-word"></i> Unduh Word (.doc)
             </button>
             <button type="button" onclick="downloadLckbPdf()" id="btn-lckb-pdf" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
               <i class="fa-solid fa-file-pdf"></i> Unduh PDF
@@ -3229,7 +3220,7 @@
       const tteMode = document.getElementById('ttd-tte-mode').value;
       const ttePlaceholder = '$' + '{ttd_pengirim}';
       const tteBox = tteMode === 'srikandi'
-        ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
+        ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; padding-left:32px; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
         : `<div style="height:76px;"></div>`;
 
       return `
@@ -3274,7 +3265,7 @@
         const tteMode = document.getElementById('ttd-tte-mode').value;
         const ttePlaceholder = '$' + '{ttd_pengirim}';
         const tteBox = tteMode === 'srikandi'
-          ? `<div style="height:82px; display:flex; align-items:center; justify-content:flex-start; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
+          ? `<div style="height:82px; display:flex; align-items:center; justify-content:flex-start; padding-left:32px; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
           : `<div style="height:74px;"></div>`;
 
         bodyHtml = `
@@ -3646,7 +3637,7 @@
         const tteMode = document.getElementById('ttd-tte-mode').value;
         const ttePlaceholder = '$' + '{ttd_pengirim}';
         const tteRightBox = tteMode === 'srikandi'
-          ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
+          ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; padding-left:32px; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
           : `<div style="height:76px;"></div>`;
         const logoCenterHtml = masterData.customLogoBase64
           ? `<img src="${masterData.customLogoBase64}" alt="Logo Kemenag" style="width:76px; height:76px; object-fit:contain; display:block; margin:0 auto 6px auto;" />`
@@ -3750,7 +3741,7 @@
           const tteMode = document.getElementById('ttd-tte-mode').value;
           const ttePlaceholder = '$' + '{ttd_pengirim}';
           const tteBox = tteMode === 'srikandi'
-            ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
+            ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; padding-left:32px; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
             : `<div style="height:76px;"></div>`;
           const qrDataUrl = generateMasjidQrDataUrl(formData.nomorIdMasjid, formData.namaMasjid);
 
@@ -3834,7 +3825,7 @@
           const tteMode = document.getElementById('ttd-tte-mode').value;
           const ttePlaceholder = '$' + '{ttd_pengirim}';
           const tteBox = tteMode === 'srikandi'
-            ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
+            ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; padding-left:32px; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
             : `<div style="height:76px;"></div>`;
 
           bodyHtml = `
@@ -3939,7 +3930,7 @@
 
     /**
      * ============================================================================
-     * EKSPOR WORD (.DOC), UNDUH PDF & PRINT
+     * EKSPOR UNDUH PDF & PRINT (PRESISI 1 HALAMAN SEPERTI PREVIEW)
      * ============================================================================
      */
     function getLogoAsPngDataUrl() {
@@ -3954,10 +3945,10 @@
           const img = new Image();
           img.onload = function () {
             const c = document.createElement('canvas');
-            c.width = 240;
-            c.height = 240;
+            c.width = 480;
+            c.height = 480;
             const ctx = c.getContext('2d');
-            ctx.drawImage(img, 0, 0, 240, 240);
+            ctx.drawImage(img, 0, 0, 480, 480);
             URL.revokeObjectURL(url);
             resolve(c.toDataURL('image/png'));
           };
@@ -3972,61 +3963,189 @@
       });
     }
 
-    async function exportToWord() {
-      const canvas = document.getElementById('surat-canvas');
-      const clone = canvas.cloneNode(true);
-      const pngLogo = await getLogoAsPngDataUrl();
-      if (pngLogo) {
-        const svgEl = clone.querySelector('#kemenag-logo-svg');
-        if (svgEl) {
+    /**
+     * Merender elemen kertas ke PDF beresolusi tinggi (HD PNG lossless) dan presisi 1:1
+     * agar tidak pecah saat diunggah ke Srikandi maupun dicetak.
+     */
+    async function renderElementToExactPdf(sourceEl, paperType, filename, returnArrayBuffer = false) {
+      const isF4 = paperType === 'f4';
+      const widthMm = isF4 ? 215 : 210;
+      const heightMm = isF4 ? 330 : 297;
+
+      const savedScrollX = window.scrollX;
+      const savedScrollY = window.scrollY;
+
+      const pxPerMm = 96 / 25.4;
+      const exactWidthPx = Math.round(widthMm * pxPerMm);
+      const exactMinHeightPx = Math.round(heightMm * pxPerMm);
+
+      // Lapisan penutup proses agar tampilan tetap rapi saat html2canvas memotret halaman di (0,0)
+      const backdrop = document.createElement('div');
+      backdrop.style.position = 'fixed';
+      backdrop.style.inset = '0';
+      backdrop.style.backgroundColor = 'rgba(15, 23, 42, 0.72)';
+      backdrop.style.zIndex = '99998';
+      backdrop.style.display = 'flex';
+      backdrop.style.alignItems = 'center';
+      backdrop.style.justifyContent = 'center';
+      backdrop.innerHTML = `
+        <div style="background:#ffffff; padding:16px 24px; border-radius:14px; font-family:Inter,sans-serif; font-size:13px; font-weight:600; color:#064e3b; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+          <i class="fa-solid fa-spinner fa-spin" style="margin-right:8px;"></i> Menyusun PDF Resolusi Tinggi (HD)...
+        </div>
+      `;
+
+      // Kontainer render ditempatkan di (0,0) di belakang backdrop tetapi tetap dalam viewport aktif html2canvas
+      const renderOverlay = document.createElement('div');
+      renderOverlay.style.position = 'fixed';
+      renderOverlay.style.left = '0px';
+      renderOverlay.style.top = '0px';
+      renderOverlay.style.width = `${exactWidthPx}px`;
+      renderOverlay.style.backgroundColor = '#ffffff';
+      renderOverlay.style.zIndex = '99997';
+      renderOverlay.style.overflow = 'visible';
+
+      const clone = sourceEl.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.transform = 'none';
+      clone.style.boxShadow = 'none';
+      clone.style.margin = '0';
+      clone.style.position = 'relative';
+      clone.style.left = '0';
+      clone.style.top = '0';
+      clone.style.width = `${exactWidthPx}px`;
+      clone.style.minWidth = `${exactWidthPx}px`;
+      clone.style.maxWidth = `${exactWidthPx}px`;
+      clone.style.minHeight = `${exactMinHeightPx}px`;
+      clone.style.height = 'auto';
+      clone.style.overflow = 'visible';
+      clone.style.boxSizing = 'border-box';
+      clone.style.backgroundColor = '#ffffff';
+      clone.style.webkitFontSmoothing = 'antialiased';
+      clone.style.textRendering = 'geometricPrecision';
+
+      // Konversi SVG logo ke PNG beresolusi tinggi agar tajam dan tidak pecah di PDF
+      const svgEl = clone.querySelector('#kemenag-logo-svg');
+      if (svgEl) {
+        const pngLogo = await getLogoAsPngDataUrl();
+        if (pngLogo) {
           const img = document.createElement('img');
           img.src = pngLogo;
-          img.width = 84;
-          img.height = 84;
+          img.style.width = svgEl.getAttribute('width') ? `${svgEl.getAttribute('width')}px` : '84px';
+          img.style.height = svgEl.getAttribute('height') ? `${svgEl.getAttribute('height')}px` : '84px';
+          img.style.display = 'block';
+          img.style.margin = '0 auto';
           svgEl.replaceWith(img);
         }
       }
 
-      const nomorClean = (document.getElementById('num-full').value || 'Surat_KUA').replace(/[/\\?%*:|"<>]/g, '_');
-      const pageSizeCss = currentPaper === 'f4' ? '21.5cm 33.0cm' : '21.0cm 29.7cm';
-      const fontFamilyDefault = document.getElementById('naskah-font-mode').value === 'bookman'
-        ? '"Bookman Old Style", Georgia, serif'
-        : 'Arial, Helvetica, sans-serif';
+      // Perbaiki garis bawah (underline) agar posisi garis presisi di PDF
+      clone.querySelectorAll('*').forEach(node => {
+        const inlineDeco = node.style && node.style.textDecoration;
+        if (inlineDeco && inlineDeco.includes('underline')) {
+          node.style.textDecoration = 'none';
+          node.style.borderBottom = '1.2px solid #000000';
+          node.style.display = 'inline-block';
+          node.style.lineHeight = '1.15';
+          node.style.paddingBottom = '1px';
+        }
+      });
 
-      const docHtml = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset="utf-8">
-          <title>${escapeHtml(nomorClean)}</title>
-          <style>
-            @page WordSection1 {
-              size: ${pageSizeCss};
-              margin: 1.5cm 2.0cm 2.0cm 2.0cm;
+      renderOverlay.appendChild(clone);
+      document.body.appendChild(renderOverlay);
+      document.body.appendChild(backdrop);
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        // Scroll ke (0,0) sementara agar html2canvas selalu membidik titik awal elemen tanpa offset kosong
+        window.scrollTo(0, 0);
+        await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 120)));
+
+        const actualHeightPx = Math.max(clone.scrollHeight, clone.offsetHeight, exactMinHeightPx);
+        const isSinglePage = actualHeightPx <= exactMinHeightPx + 35;
+        const finalCanvasHeightPx = isSinglePage ? exactMinHeightPx : actualHeightPx;
+        clone.style.height = `${finalCanvasHeightPx}px`;
+
+        // Gunakan skala 3x (~300 DPI) dan format PNG lossless agar teks tajam tanpa artefak kompresi saat diunggah ke Srikandi
+        const renderScale = 3;
+        const canvas = await html2pdf()
+          .set({
+            html2canvas: {
+              scale: renderScale,
+              useCORS: true,
+              logging: false,
+              backgroundColor: '#ffffff',
+              scrollX: 0,
+              scrollY: 0,
+              width: exactWidthPx,
+              height: finalCanvasHeightPx,
+              windowWidth: Math.max(document.documentElement.clientWidth, exactWidthPx),
+              windowHeight: Math.max(document.documentElement.clientHeight, finalCanvasHeightPx)
             }
-            div.WordSection1 { page: WordSection1; }
-            body { font-family: ${fontFamilyDefault}; font-size: 11pt; color: #000000; }
-            .kop-border { border-bottom: 3px double #000000; padding-bottom: 6px; margin-bottom: 14px; }
-            .surat-table { width: 100%; border-collapse: collapse; }
-            .surat-table th, .surat-table td { border: 1px solid #000000; padding: 5px 7px; font-size: 11pt; vertical-align: top; }
-            .biodata-table td { padding: 2px 4px; font-size: 11pt; vertical-align: top; }
-          </style>
-        </head>
-        <body>
-          <div class="WordSection1">${clone.innerHTML}</div>
-        </body>
-        </html>
-      `;
+          })
+          .from(clone)
+          .toCanvas()
+          .get('canvas');
 
-      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${nomorClean}.doc`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('File Microsoft Word (.doc) berhasil diunduh!', 'success');
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf || {};
+        if (!jsPDF) {
+          const fallbackWorker = html2pdf().set({
+            margin: 0,
+            filename: filename,
+            image: { type: 'png', quality: 1.0 },
+            html2canvas: {
+              scale: renderScale,
+              useCORS: true,
+              backgroundColor: '#ffffff',
+              scrollX: 0,
+              scrollY: 0,
+              width: exactWidthPx,
+              height: finalCanvasHeightPx
+            },
+            jsPDF: { unit: 'mm', format: [widthMm, heightMm], orientation: 'portrait', compress: true }
+          }).from(clone);
+
+          if (returnArrayBuffer) return await fallbackWorker.outputPdf('arraybuffer');
+          await fallbackWorker.save();
+          return null;
+        }
+
+        const pdf = new jsPDF({
+          unit: 'mm',
+          format: [widthMm, heightMm],
+          orientation: 'portrait',
+          compress: true
+        });
+
+        const renderedHeightMm = (canvas.height * widthMm) / canvas.width;
+        if (isSinglePage || renderedHeightMm <= heightMm + 2) {
+          pdf.addImage(imgData, 'PNG', 0, 0, widthMm, heightMm, undefined, 'FAST');
+        } else {
+          let heightLeft = renderedHeightMm;
+          let position = 0;
+          pdf.addImage(imgData, 'PNG', 0, position, widthMm, renderedHeightMm, undefined, 'FAST');
+          heightLeft -= heightMm;
+          while (heightLeft > 2) {
+            position -= heightMm;
+            pdf.addPage([widthMm, heightMm], 'portrait');
+            pdf.addImage(imgData, 'PNG', 0, position, widthMm, renderedHeightMm, undefined, 'FAST');
+            heightLeft -= heightMm;
+          }
+        }
+
+        if (returnArrayBuffer) {
+          return pdf.output('arraybuffer');
+        }
+        pdf.save(filename);
+        return null;
+      } finally {
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        if (renderOverlay.parentNode) renderOverlay.parentNode.removeChild(renderOverlay);
+        window.scrollTo(savedScrollX, savedScrollY);
+      }
     }
 
     async function downloadPdfSurat() {
@@ -4035,65 +4154,15 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memproses...</span>';
 
-      const offscreenHost = document.createElement('div');
-      offscreenHost.style.position = 'fixed';
-      offscreenHost.style.left = '-10000px';
-      offscreenHost.style.top = '0';
-      offscreenHost.style.zIndex = '-1';
-      offscreenHost.style.background = '#ffffff';
-
       try {
         const sourceCanvas = document.getElementById('surat-canvas');
-        const clone = sourceCanvas.cloneNode(true);
-        clone.style.boxShadow = 'none';
-        clone.style.margin = '0';
-        clone.style.transform = 'none';
-        const pngLogo = await getLogoAsPngDataUrl();
-        if (pngLogo) {
-          const svgEl = clone.querySelector('#kemenag-logo-svg');
-          if (svgEl) {
-            const img = document.createElement('img');
-            img.src = pngLogo;
-            img.style.width = '84px';
-            img.style.height = '84px';
-            img.style.display = 'block';
-            img.style.margin = '0 auto';
-            svgEl.replaceWith(img);
-          }
-        }
-
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
-
         const nomorClean = (document.getElementById('num-full').value || 'Surat_KUA').replace(/[/\\?%*:|"<>]/g, '_');
-        const formatSize = currentPaper === 'f4' ? [215, 330] : 'a4';
-
-        await html2pdf().set({
-          margin: 0,
-          filename: `${nomorClean}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            scrollX: 0,
-            scrollY: 0,
-            backgroundColor: '#ffffff'
-          },
-          jsPDF: {
-            unit: 'mm',
-            format: formatSize,
-            orientation: 'portrait'
-          }
-        }).from(clone).save();
-
+        await renderElementToExactPdf(sourceCanvas, currentPaper, `${nomorClean}.pdf`, false);
         showToast('File PDF berhasil diunduh!', 'success');
       } catch (err) {
         console.error('PDF Error:', err);
-        showToast('Gagal mengunduh PDF. Silakan coba tombol Print atau Unduh Word.', 'error');
+        showToast('Gagal mengunduh PDF. Silakan coba tombol Print.', 'error');
       } finally {
-        if (offscreenHost.parentNode) {
-          offscreenHost.parentNode.removeChild(offscreenHost);
-        }
         btn.disabled = false;
         btn.innerHTML = originalHtml;
       }
@@ -4979,52 +5048,178 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
 
-      const offscreenHost = document.createElement('div');
-      offscreenHost.style.position = 'fixed';
-      offscreenHost.style.left = '-10000px';
-      offscreenHost.style.top = '0';
-      offscreenHost.style.background = '#ffffff';
-
       try {
-        const clone = document.getElementById('rekap-canvas').cloneNode(true);
-        clone.style.boxShadow = 'none';
-        clone.style.margin = '0';
-
-        const pngLogo = await getLogoAsPngDataUrl();
-        if (pngLogo) {
-          const svgEl = clone.querySelector('#kemenag-logo-svg');
-          if (svgEl) {
-            const img = document.createElement('img');
-            img.src = pngLogo;
-            img.style.width = '84px';
-            img.style.height = '84px';
-            img.style.display = 'block';
-            img.style.margin = '0 auto';
-            svgEl.replaceWith(img);
-          }
-        }
-
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
-
+        const rekapCanvas = document.getElementById('rekap-canvas');
         const jenis = document.getElementById('rekap-jenis')?.value || 'keluar';
         const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
         const tahun = document.getElementById('rekap-tahun')?.value || '2026';
 
-        await html2pdf().set({
-          margin: 0,
-          filename: `Rekap_${jenis}_${periode}_${tahun}_KUA_Seberuang.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: [215, 330], orientation: 'portrait' }
-        }).from(clone).save();
-
+        await renderElementToExactPdf(rekapCanvas, 'f4', `Rekap_${jenis}_${periode}_${tahun}_KUA_Seberuang.pdf`, false);
         showToast('File PDF Rekapitulasi berhasil diunduh!', 'success');
       } catch (err) {
         console.error('Rekap PDF Error:', err);
         showToast('Gagal mengunduh PDF Rekap.', 'error');
       } finally {
-        if (offscreenHost.parentNode) offscreenHost.parentNode.removeChild(offscreenHost);
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    async function downloadMergedSuratMasukPdf() {
+      const btn = document.getElementById('btn-merge-masuk-pdf');
+      if (!btn) return;
+      const origHtml = btn.innerHTML;
+      const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
+      const targetYear = parseInt(document.getElementById('rekap-tahun')?.value, 10) || new Date().getFullYear();
+
+      const filteredRows = suratMasukList
+        .filter(it => matchPeriode(it.tglTerima, periode, targetYear))
+        .slice()
+        .reverse();
+
+      const pdfRows = filteredRows.filter(it => !!it.pdfDataUrl);
+      if (pdfRows.length === 0) {
+        showToast('Belum ada lampiran file PDF surat masuk pada periode ini.', 'info');
+        return;
+      }
+
+      if (typeof PDFLib === 'undefined') {
+        showToast('Library penggabung PDF (pdf-lib) belum siap. Periksa koneksi internet.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menggabungkan PDF...';
+
+      try {
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+
+        const coverPdfBytes = await renderElementToExactPdf(
+          document.getElementById('rekap-canvas'),
+          'f4',
+          'cover.pdf',
+          true
+        );
+
+        const coverDoc = await PDFDocument.load(coverPdfBytes);
+        const coverPages = await mergedPdf.copyPages(coverDoc, coverDoc.getPageIndices());
+        coverPages.forEach(p => mergedPdf.addPage(p));
+
+        for (const item of pdfRows) {
+          try {
+            const base64Part = item.pdfDataUrl.split(',')[1];
+            if (!base64Part) continue;
+            const binaryStr = atob(base64Part);
+            const bytes = new Uint8Array(binaryStr.length);
+            for (let i = 0; i < binaryStr.length; i++) {
+              bytes[i] = binaryStr.charCodeAt(i);
+            }
+            const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+            const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
+            copiedPages.forEach(p => mergedPdf.addPage(p));
+          } catch (itemErr) {
+            console.warn('Gagal menyisipkan PDF surat masuk ' + item.agenda, itemErr);
+          }
+        }
+
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Akumulasi_Surat_Masuk_${periode}_${targetYear}_KUA_Seberuang.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(`Berhasil menggabungkan Lembar Rekap + ${pdfRows.length} file PDF Surat Masuk!`, 'success');
+      } catch (err) {
+        console.error('Merge PDF Error:', err);
+        showToast('Gagal menggabungkan PDF surat masuk.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    async function downloadMergedSuratKeluarPdf() {
+      const btn = document.getElementById('btn-merge-keluar-pdf');
+      if (!btn) return;
+      const origHtml = btn.innerHTML;
+      const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
+      const targetYear = parseInt(document.getElementById('rekap-tahun')?.value, 10) || new Date().getFullYear();
+
+      const filteredRows = archiveList
+        .filter(it => matchPeriode(it.tanggal, periode, targetYear))
+        .slice()
+        .reverse();
+
+      const pdfRows = filteredRows.filter(it => !!it.signedPdfDataUrl);
+      if (pdfRows.length === 0) {
+        showToast('Belum ada file PDF surat keluar bertanda tangan yang diunggah pada periode ini. Unggah melalui tab Arsip Keluar.', 'info');
+        return;
+      }
+
+      if (typeof PDFLib === 'undefined') {
+        showToast('Library penggabung PDF (pdf-lib) belum siap. Periksa koneksi internet.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menggabungkan PDF TTD...';
+
+      try {
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+
+        // 1. Render halaman sampul / daftar isi Rekap Agenda Surat Keluar sebagai halaman pertama
+        const coverPdfBytes = await renderElementToExactPdf(
+          document.getElementById('rekap-canvas'),
+          'f4',
+          'cover.pdf',
+          true
+        );
+
+        const coverDoc = await PDFDocument.load(coverPdfBytes);
+        const coverPages = await mergedPdf.copyPages(coverDoc, coverDoc.getPageIndices());
+        coverPages.forEach(p => mergedPdf.addPage(p));
+
+        // 2. Gabungkan setiap lampiran file PDF Surat Keluar bertanda tangan pada periode terpilih
+        for (const item of pdfRows) {
+          try {
+            const base64Part = item.signedPdfDataUrl.split(',')[1];
+            if (!base64Part) continue;
+            const binaryStr = atob(base64Part);
+            const bytes = new Uint8Array(binaryStr.length);
+            for (let i = 0; i < binaryStr.length; i++) {
+              bytes[i] = binaryStr.charCodeAt(i);
+            }
+            const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+            const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
+            copiedPages.forEach(p => mergedPdf.addPage(p));
+          } catch (itemErr) {
+            console.warn('Gagal menyisipkan PDF surat keluar ' + item.nomorSurat, itemErr);
+          }
+        }
+
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Akumulasi_Surat_Keluar_TTD_${periode}_${targetYear}_KUA_Seberuang.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(`Berhasil menggabungkan Lembar Rekap + ${pdfRows.length} file PDF Surat Keluar Bertanda Tangan!`, 'success');
+      } catch (err) {
+        console.error('Merge PDF Keluar Error:', err);
+        showToast('Gagal menggabungkan PDF surat keluar.', 'error');
+      } finally {
         btn.disabled = false;
         btn.innerHTML = origHtml;
       }
@@ -5839,52 +6034,18 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
 
-      const offscreenHost = document.createElement('div');
-      offscreenHost.style.position = 'fixed';
-      offscreenHost.style.left = '-10000px';
-      offscreenHost.style.top = '0';
-      offscreenHost.style.background = '#ffffff';
-
       try {
-        const clone = document.getElementById('lckb-canvas').cloneNode(true);
-        clone.style.boxShadow = 'none';
-        clone.style.margin = '0';
-
-        const pngLogo = await getLogoAsPngDataUrl();
-        if (pngLogo) {
-          const svgEl = clone.querySelector('#kemenag-logo-svg');
-          if (svgEl) {
-            const img = document.createElement('img');
-            img.src = pngLogo;
-            img.style.width = '84px';
-            img.style.height = '84px';
-            img.style.display = 'block';
-            img.style.margin = '0 auto';
-            svgEl.replaceWith(img);
-          }
-        }
-
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
-
+        const lckbCanvas = document.getElementById('lckb-canvas');
         const bulan = document.getElementById('lckb-bulan')?.value || 'NOVEMBER';
         const tahun = document.getElementById('lckb-tahun')?.value || '2026';
         const namaClean = (document.getElementById('lckb-nama')?.value || 'Pegawai').replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '_');
 
-        await html2pdf().set({
-          margin: 0,
-          filename: `Laporan_Capaian_Kinerja_${bulan}_${tahun}_${namaClean}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: [215, 330], orientation: 'portrait' }
-        }).from(clone).save();
-
+        await renderElementToExactPdf(lckbCanvas, 'f4', `Laporan_Capaian_Kinerja_${bulan}_${tahun}_${namaClean}.pdf`, false);
         showToast('File PDF LCKB berhasil diunduh!', 'success');
       } catch (err) {
         console.error('LCKB PDF Error:', err);
         showToast('Gagal mengunduh PDF LCKB.', 'error');
       } finally {
-        if (offscreenHost.parentNode) offscreenHost.parentNode.removeChild(offscreenHost);
         btn.disabled = false;
         btn.innerHTML = origHtml;
       }
