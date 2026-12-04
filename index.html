@@ -967,9 +967,34 @@
       </div>
 
       <!-- Lembar Pratinjau Rekapitulasi Resmi -->
-      <div class="bg-slate-300/80 rounded-2xl p-3 sm:p-6 overflow-x-auto flex justify-center border border-slate-300">
-        <div id="rekap-canvas" class="paper-f4 bg-white shadow-xl">
-          <!-- Di-render oleh JS -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button type="button" id="btn-rekap-paper-f4" onclick="setRekapPaperSize('f4')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition">F4 / Folio</button>
+            <button type="button" id="btn-rekap-paper-a4" onclick="setRekapPaperSize('a4')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">A4</button>
+          </div>
+          <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200" title="Perbesar / Perkecil Perspektif Melihat Kertas">
+            <button type="button" onclick="adjustRekapZoom(-0.1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-emerald-800 transition" title="Lihat dari Jauh (Zoom Out)">
+              <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <button type="button" id="btn-rekap-zoom-reset" onclick="resetRekapZoom()" class="px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-emerald-900 hover:bg-white transition min-w-[52px] text-center" title="Kembalikan Jarak Pandang ke 100%">
+              100%
+            </button>
+            <button type="button" onclick="adjustRekapZoom(0.1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-emerald-800 transition" title="Lihat dari Dekat (Zoom In)">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="printCanvasElement('rekap-canvas', rekapPaper, 'Cetak Rekap Agenda - KUA Seberuang')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
+          <i class="fa-solid fa-print"></i> <span>Cetak</span>
+        </button>
+      </div>
+
+      <div class="bg-slate-300/80 rounded-2xl p-3 sm:p-6 overflow-auto grid place-items-start border border-slate-300 min-h-[750px]">
+        <div id="rekap-zoom-spacer" class="relative mx-auto shrink-0">
+          <div id="rekap-canvas" class="paper-f4 bg-white shadow-xl origin-top-left">
+            <!-- Di-render oleh JS -->
+          </div>
         </div>
       </div>
     </section>
@@ -1074,48 +1099,48 @@
               <!-- Diisi JS -->
             </div>
           </div>
-        </div>
-
-        <!-- Arsip LCKB yang Pernah Dibuat & Upload PDF Bertanda Tangan -->
-        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Arsip LCKB Tersimpan (<span id="lckb-archive-count">0</span>)</h3>
-              <p class="text-[11px] text-slate-500">Buka kembali draf LCKB atau unggah file PDF yang sudah ditandatangani.</p>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <select id="filter-lckb-person" onchange="renderLckbArchiveList()" class="rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs bg-white font-medium text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none">
-                <option value="ALL">Semua Pegawai</option>
-              </select>
-              <input type="text" id="search-lckb-archive" oninput="renderLckbArchiveList()" placeholder="Cari bulan/tahun..." class="w-32 sm:w-36 rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 outline-none" />
-            </div>
-          </div>
-          <div id="lckb-archive-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
-            <!-- Diisi JS -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Kolom Kanan: Live Preview & Unduh Word/PDF LCKB -->
+      <!-- Kolom Kanan: Live Preview & Unduh PDF LCKB -->
       <div class="xl:col-span-7 flex flex-col gap-4">
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-[68px] z-30">
-          <div class="flex items-center gap-2">
-            <input type="checkbox" id="lckb-use-kop" onchange="renderLckbPreview()" class="rounded border-slate-300 text-emerald-700 focus:ring-emerald-500" />
-            <label for="lckb-use-kop" class="text-xs font-semibold text-slate-700 cursor-pointer">Sertakan Kop Surat KUA</label>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button type="button" id="btn-lckb-paper-f4" onclick="setLckbPaperSize('f4')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition">F4 / Folio</button>
+              <button type="button" id="btn-lckb-paper-a4" onclick="setLckbPaperSize('a4')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">A4</button>
+            </div>
+            <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200" title="Perbesar / Perkecil Perspektif Melihat Kertas">
+              <button type="button" onclick="adjustLckbZoom(-0.1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-emerald-800 transition" title="Lihat dari Jauh (Zoom Out)">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+              </button>
+              <button type="button" id="btn-lckb-zoom-reset" onclick="resetLckbZoom()" class="px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-emerald-900 hover:bg-white transition min-w-[52px] text-center" title="Kembalikan Jarak Pandang ke 100%">
+                100%
+              </button>
+              <button type="button" onclick="adjustLckbZoom(0.1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-emerald-800 transition" title="Lihat dari Dekat (Zoom In)">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+              <input type="checkbox" id="lckb-use-kop" onchange="renderLckbPreview()" class="rounded border-slate-300 text-emerald-700 focus:ring-emerald-500" />
+              <label for="lckb-use-kop" class="text-xs font-semibold text-slate-700 cursor-pointer">Kop KUA</label>
+            </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <button type="button" onclick="saveLckbDraft()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 transition">
               <i class="fa-solid fa-floppy-disk"></i> Simpan LCKB
             </button>
-            <button type="button" onclick="downloadLckbPdf()" id="btn-lckb-pdf" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
-              <i class="fa-solid fa-file-pdf"></i> Unduh PDF
+            <button type="button" onclick="downloadLckbPdf()" id="btn-lckb-pdf" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
+              <i class="fa-solid fa-file-pdf"></i> <span>PDF</span>
+            </button>
+            <button type="button" onclick="printCanvasElement('lckb-canvas', lckbPaper, 'Cetak LCKB - KUA Seberuang')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
+              <i class="fa-solid fa-print"></i>
             </button>
           </div>
         </div>
 
-        <div class="bg-slate-300/80 rounded-2xl p-3 sm:p-6 overflow-x-auto flex justify-center border border-slate-300 min-h-[750px]">
-          <div id="lckb-canvas" class="paper-f4 bg-white shadow-xl">
-            <!-- Di-render oleh JS -->
+        <div class="bg-slate-300/80 rounded-2xl p-3 sm:p-6 overflow-auto grid place-items-start border border-slate-300 min-h-[750px]">
+          <div id="lckb-zoom-spacer" class="relative mx-auto shrink-0">
+            <div id="lckb-canvas" class="paper-f4 bg-white shadow-xl origin-top-left">
+              <!-- Di-render oleh JS -->
+            </div>
           </div>
         </div>
       </div>
@@ -1440,6 +1465,10 @@
     let currentTemplate = 'pengantar';
     let currentPaper = 'f4';
     let previewZoom = 1.0;
+    let rekapPaper = 'f4';
+    let rekapZoom = 1.0;
+    let lckbPaper = 'f4';
+    let lckbZoom = 1.0;
     let formData = {};
     let activePengantarPreset = '';
     let autoInputCloudTimer = null;
@@ -1549,15 +1578,35 @@
 
     function setPaperSize(size) {
       currentPaper = size === 'a4' ? 'a4' : 'f4';
-      const canvas = document.getElementById('surat-canvas');
-      const btnF4 = document.getElementById('btn-paper-f4');
-      const btnA4 = document.getElementById('btn-paper-a4');
+      updatePaperToggleUI('surat-canvas', 'btn-paper-f4', 'btn-paper-a4', currentPaper);
+      renderPreview();
+      applyPreviewZoom();
+    }
+
+    function setRekapPaperSize(size) {
+      rekapPaper = size === 'a4' ? 'a4' : 'f4';
+      updatePaperToggleUI('rekap-canvas', 'btn-rekap-paper-f4', 'btn-rekap-paper-a4', rekapPaper);
+      renderRekapPreview();
+      applyRekapZoom();
+    }
+
+    function setLckbPaperSize(size) {
+      lckbPaper = size === 'a4' ? 'a4' : 'f4';
+      updatePaperToggleUI('lckb-canvas', 'btn-lckb-paper-f4', 'btn-lckb-paper-a4', lckbPaper);
+      renderLckbPreview();
+      applyLckbZoom();
+    }
+
+    function updatePaperToggleUI(canvasId, btnF4Id, btnA4Id, paperType) {
+      const canvas = document.getElementById(canvasId);
+      const btnF4 = document.getElementById(btnF4Id);
+      const btnA4 = document.getElementById(btnA4Id);
       if (canvas) {
         canvas.classList.remove('paper-a4', 'paper-f4');
-        canvas.classList.add(currentPaper === 'a4' ? 'paper-a4' : 'paper-f4');
+        canvas.classList.add(paperType === 'a4' ? 'paper-a4' : 'paper-f4');
       }
       if (btnF4 && btnA4) {
-        if (currentPaper === 'f4') {
+        if (paperType === 'f4') {
           btnF4.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition';
           btnA4.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
         } else {
@@ -1565,43 +1614,71 @@
           btnF4.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
         }
       }
-      renderPreview();
-      applyPreviewZoom();
     }
 
-    function applyPreviewZoom() {
-      const canvas = document.getElementById('surat-canvas');
-      const spacer = document.getElementById('surat-zoom-spacer');
-      const labelBtn = document.getElementById('btn-zoom-reset');
+    function applyZoomToPaper(canvasId, spacerId, labelBtnId, zoomVal, paperType) {
+      const canvas = document.getElementById(canvasId);
+      const spacer = document.getElementById(spacerId);
+      const labelBtn = document.getElementById(labelBtnId);
       if (!canvas) return;
 
-      // Ukur dimensi alami kertas (100% scale) secara presisi agar isi di dalam kertas tidak pernah berubah layout/reflow
-      const naturalWidth = canvas.offsetWidth || (currentPaper === 'f4' ? 813 : 794);
-      const naturalHeight = canvas.offsetHeight || (currentPaper === 'f4' ? 1247 : 1123);
+      const naturalWidth = canvas.offsetWidth || (paperType === 'f4' ? 813 : 794);
+      const naturalHeight = canvas.offsetHeight || (paperType === 'f4' ? 1247 : 1123);
 
       canvas.style.transformOrigin = 'top left';
-      canvas.style.transform = `scale(${previewZoom})`;
+      canvas.style.transform = `scale(${zoomVal})`;
 
       if (labelBtn) {
-        labelBtn.textContent = `${Math.round(previewZoom * 100)}%`;
+        labelBtn.textContent = `${Math.round(zoomVal * 100)}%`;
       }
 
       if (spacer) {
-        spacer.style.width = `${Math.round(naturalWidth * previewZoom)}px`;
-        spacer.style.height = `${Math.round(naturalHeight * previewZoom)}px`;
-        spacer.style.minHeight = `${Math.round(naturalHeight * previewZoom)}px`;
+        spacer.style.width = `${Math.round(naturalWidth * zoomVal)}px`;
+        spacer.style.height = `${Math.round(naturalHeight * zoomVal)}px`;
+        spacer.style.minHeight = `${Math.round(naturalHeight * zoomVal)}px`;
       }
     }
 
+    function applyPreviewZoom() {
+      applyZoomToPaper('surat-canvas', 'surat-zoom-spacer', 'btn-zoom-reset', previewZoom, currentPaper);
+    }
+
     function adjustPreviewZoom(delta) {
-      const nextZoom = Math.min(1.6, Math.max(0.5, Math.round((previewZoom + delta) * 10) / 10));
-      previewZoom = nextZoom;
+      previewZoom = Math.min(1.6, Math.max(0.5, Math.round((previewZoom + delta) * 10) / 10));
       applyPreviewZoom();
     }
 
     function resetPreviewZoom() {
       previewZoom = 1.0;
       applyPreviewZoom();
+    }
+
+    function applyRekapZoom() {
+      applyZoomToPaper('rekap-canvas', 'rekap-zoom-spacer', 'btn-rekap-zoom-reset', rekapZoom, rekapPaper);
+    }
+
+    function adjustRekapZoom(delta) {
+      rekapZoom = Math.min(1.6, Math.max(0.5, Math.round((rekapZoom + delta) * 10) / 10));
+      applyRekapZoom();
+    }
+
+    function resetRekapZoom() {
+      rekapZoom = 1.0;
+      applyRekapZoom();
+    }
+
+    function applyLckbZoom() {
+      applyZoomToPaper('lckb-canvas', 'lckb-zoom-spacer', 'btn-lckb-zoom-reset', lckbZoom, lckbPaper);
+    }
+
+    function adjustLckbZoom(delta) {
+      lckbZoom = Math.min(1.6, Math.max(0.5, Math.round((lckbZoom + delta) * 10) / 10));
+      applyLckbZoom();
+    }
+
+    function resetLckbZoom() {
+      lckbZoom = 1.0;
+      applyLckbZoom();
     }
 
     function parseDateDDMMYYYY(dateStr) {
@@ -1968,15 +2045,19 @@
           nomorAkta: '06/02/11/93',
           seriAkta: 'LA',
           nomorPorporasi: '1125334',
+          tertulisSuamiNik: '6106111704690001',
           tertulisSuamiNama: 'SALEH',
           tertulisSuamiBin: 'JUFRI',
           tertulisSuamiTtl: 'SEMUNTAI, 17 APRIL 1969',
+          tertulisIstriNik: '6106114103680001',
           tertulisIstriNama: 'ANA RUHANA',
           tertulisIstriBinti: 'YAKOBUS LIDANG',
           tertulisIstriTtl: 'BEKUAN, 1 MARET 1968',
+          seharusnyaSuamiNik: '6106111704690001',
           seharusnyaSuamiNama: 'SALEH',
           seharusnyaSuamiBin: 'JUFRI',
           seharusnyaSuamiTtl: 'SEMUNTAI, 17 APRIL 1969',
+          seharusnyaIstriNik: '6106114103680001',
           seharusnyaIstriNama: 'YOHANA ANA',
           seharusnyaIstriBinti: 'YAKOBUS LIDANG',
           seharusnyaIstriTtl: 'BEKUAN, 1 MARET 1968',
@@ -2328,43 +2409,123 @@
         `;
       } else if (currentTemplate === 'kekeliruan') {
         html = `
-          <div class="grid grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Akta Nikah</label>
-              <input type="text" value="${escapeAttr(formData.nomorAkta)}" oninput="updateField('nomorAkta', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Seri</label>
-              <input type="text" value="${escapeAttr(formData.seriAkta)}" oninput="updateField('seriAkta', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Porporasi</label>
-              <input type="text" value="${escapeAttr(formData.nomorPorporasi)}" oninput="updateField('nomorPorporasi', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono" />
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold text-slate-800">Identitas Kutipan Akta Nikah / Buku Nikah</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nomor Akta Nikah</label>
+                <input type="text" placeholder="Contoh: 06/02/11/93" value="${escapeAttr(formData.nomorAkta)}" oninput="updateField('nomorAkta', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Seri Buku Nikah</label>
+                <input type="text" placeholder="Contoh: LA" value="${escapeAttr(formData.seriAkta)}" oninput="updateField('seriAkta', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nomor Porporasi</label>
+                <input type="text" placeholder="Contoh: 1125334" value="${escapeAttr(formData.nomorPorporasi)}" oninput="updateField('nomorPorporasi', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+              </div>
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-red-50/50 border border-red-200 space-y-2">
+          <div class="p-3.5 rounded-xl bg-red-50/50 border border-red-200 space-y-3">
             <div class="text-xs font-bold text-red-900">1. Tertulis pada Buku Nikah (Data Lama)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" placeholder="Nama Suami" value="${escapeAttr(formData.tertulisSuamiNama)}" oninput="updateField('tertulisSuamiNama', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="Bin (Ayah Suami)" value="${escapeAttr(formData.tertulisSuamiBin)}" oninput="updateField('tertulisSuamiBin', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="TTL Suami" value="${escapeAttr(formData.tertulisSuamiTtl)}" oninput="updateField('tertulisSuamiTtl', this.value)" class="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="Nama Istri" value="${escapeAttr(formData.tertulisIstriNama)}" oninput="updateField('tertulisIstriNama', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="Binti (Ayah Istri)" value="${escapeAttr(formData.tertulisIstriBinti)}" oninput="updateField('tertulisIstriBinti', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="TTL Istri" value="${escapeAttr(formData.tertulisIstriTtl)}" oninput="updateField('tertulisIstriTtl', this.value)" class="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            
+            <div class="space-y-2 border-t border-red-200/70 pt-2">
+              <div class="text-[11px] font-bold text-red-800 uppercase tracking-wide">Data Suami (Tertulis)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami (16 Digit)</label>
+                  <input type="text" maxlength="16" placeholder="Masukkan NIK Suami atau '-'" value="${escapeAttr(formData.tertulisSuamiNik || '')}" oninput="updateField('tertulisSuamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Suami</label>
+                  <input type="text" placeholder="Nama Suami sesuai Buku Nikah" value="${escapeAttr(formData.tertulisSuamiNama)}" oninput="updateField('tertulisSuamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Bin (Nama Ayah Suami)</label>
+                  <input type="text" placeholder="Nama Ayah Suami" value="${escapeAttr(formData.tertulisSuamiBin)}" oninput="updateField('tertulisSuamiBin', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Suami</label>
+                  <input type="text" placeholder="Contoh: SEMUNTAI, 17 APRIL 1969" value="${escapeAttr(formData.tertulisSuamiTtl)}" oninput="updateField('tertulisSuamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2 border-t border-red-200/70 pt-2">
+              <div class="text-[11px] font-bold text-red-800 uppercase tracking-wide">Data Istri (Tertulis)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri (16 Digit)</label>
+                  <input type="text" maxlength="16" placeholder="Masukkan NIK Istri atau '-'" value="${escapeAttr(formData.tertulisIstriNik || '')}" oninput="updateField('tertulisIstriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Istri</label>
+                  <input type="text" placeholder="Nama Istri sesuai Buku Nikah" value="${escapeAttr(formData.tertulisIstriNama)}" oninput="updateField('tertulisIstriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Binti (Nama Ayah Istri)</label>
+                  <input type="text" placeholder="Nama Ayah Istri" value="${escapeAttr(formData.tertulisIstriBinti)}" oninput="updateField('tertulisIstriBinti', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Istri</label>
+                  <input type="text" placeholder="Contoh: BEKUAN, 1 MARET 1968" value="${escapeAttr(formData.tertulisIstriTtl)}" oninput="updateField('tertulisIstriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+          <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-3">
             <div class="text-xs font-bold text-emerald-900">2. Seharusnya Adalah (Sesuai KTP / Dokumen Sah)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" placeholder="Nama Suami" value="${escapeAttr(formData.seharusnyaSuamiNama)}" oninput="updateField('seharusnyaSuamiNama', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="Bin (Ayah Suami)" value="${escapeAttr(formData.seharusnyaSuamiBin)}" oninput="updateField('seharusnyaSuamiBin', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="TTL Suami" value="${escapeAttr(formData.seharusnyaSuamiTtl)}" oninput="updateField('seharusnyaSuamiTtl', this.value)" class="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="Nama Istri" value="${escapeAttr(formData.seharusnyaIstriNama)}" oninput="updateField('seharusnyaIstriNama', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="Binti (Ayah Istri)" value="${escapeAttr(formData.seharusnyaIstriBinti)}" oninput="updateField('seharusnyaIstriBinti', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              <input type="text" placeholder="TTL Istri" value="${escapeAttr(formData.seharusnyaIstriTtl)}" oninput="updateField('seharusnyaIstriTtl', this.value)" class="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            
+            <div class="space-y-2 border-t border-emerald-200/70 pt-2">
+              <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">Data Suami (Seharusnya)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami (16 Digit)</label>
+                  <input type="text" maxlength="16" placeholder="Masukkan NIK Suami sesuai KTP" value="${escapeAttr(formData.seharusnyaSuamiNik || '')}" oninput="updateField('seharusnyaSuamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Suami</label>
+                  <input type="text" placeholder="Nama Suami yang benar" value="${escapeAttr(formData.seharusnyaSuamiNama)}" oninput="updateField('seharusnyaSuamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Bin (Nama Ayah Suami)</label>
+                  <input type="text" placeholder="Nama Ayah Suami yang benar" value="${escapeAttr(formData.seharusnyaSuamiBin)}" oninput="updateField('seharusnyaSuamiBin', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Suami</label>
+                  <input type="text" placeholder="Contoh: SEMUNTAI, 17 APRIL 1969" value="${escapeAttr(formData.seharusnyaSuamiTtl)}" oninput="updateField('seharusnyaSuamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+              </div>
             </div>
+
+            <div class="space-y-2 border-t border-emerald-200/70 pt-2">
+              <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">Data Istri (Seharusnya)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri (16 Digit)</label>
+                  <input type="text" maxlength="16" placeholder="Masukkan NIK Istri sesuai KTP" value="${escapeAttr(formData.seharusnyaIstriNik || '')}" oninput="updateField('seharusnyaIstriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Istri</label>
+                  <input type="text" placeholder="Nama Istri yang benar" value="${escapeAttr(formData.seharusnyaIstriNama)}" oninput="updateField('seharusnyaIstriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Binti (Nama Ayah Istri)</label>
+                  <input type="text" placeholder="Nama Ayah Istri yang benar" value="${escapeAttr(formData.seharusnyaIstriBinti)}" oninput="updateField('seharusnyaIstriBinti', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Istri</label>
+                  <input type="text" placeholder="Contoh: BEKUAN, 1 MARET 1968" value="${escapeAttr(formData.seharusnyaIstriTtl)}" oninput="updateField('seharusnyaIstriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Dokumen Rujukan Penyesuaian</label>
+            <input type="text" placeholder="Contoh: Kartu Tanda Penduduk (KTP) / Kartu Keluarga (KK) / Akta Kelahiran" value="${escapeAttr(formData.dokumenRujukan)}" oninput="updateField('dokumenRujukan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
           </div>
         `;
       } else if (currentTemplate === 'penolakan_n7') {
@@ -2486,27 +2647,49 @@
               <textarea rows="2" oninput="updateField('dasar', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">${escapeHtml(formData.dasar)}</textarea>
             </div>
 
-            <div class="pt-1 space-y-2">
+            <div class="pt-1 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700">Pegawai yang Ditugaskan</span>
-                <button type="button" onclick="addPetugasItem()" class="text-xs font-semibold text-emerald-700 hover:underline">
+                <div>
+                  <span class="text-xs font-bold text-slate-800">Biodata Pegawai yang Ditugaskan</span>
+                  <p class="text-[10px] text-slate-500">Pilih pegawai dari daftar master atau isi manual kolom Nama, NIP, Pangkat/Golongan, Jabatan &amp; Unit Kerja.</p>
+                </div>
+                <button type="button" onclick="addPetugasItem()" class="text-xs font-semibold text-emerald-700 hover:underline shrink-0">
                   <i class="fa-solid fa-user-plus"></i> Tambah Pegawai
                 </button>
               </div>
               ${formData.petugas.map((p, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <select onchange="fillPetugasFromMaster(${idx}, this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-[11px] bg-white">
-                      <option value="">-- Pilih dari Master Pegawai KUA --</option>
-                      ${masterData.pegawai.map((mp, mIdx) => `<option value="${mIdx}">${escapeHtml(mp.nama)}</option>`).join('')}
-                    </select>
-                    ${formData.petugas.length > 1 ? `<button type="button" onclick="removePetugasItem(${idx})" class="text-xs text-red-600 hover:underline">Hapus</button>` : ''}
+                <div class="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-emerald-200/70">
+                    <div class="flex items-center gap-2 flex-1">
+                      <span class="text-[11px] font-bold text-emerald-900 shrink-0">Pegawai #${idx + 1}</span>
+                      <select onchange="fillPetugasFromMaster(${idx}, this.value)" class="flex-1 rounded-lg border border-emerald-300 px-2 py-1 text-[11px] bg-white font-medium text-slate-700">
+                        <option value="">-- Ambil Cepat dari Master Pegawai KUA --</option>
+                        ${masterData.pegawai.map((mp, mIdx) => `<option value="${mIdx}">${escapeHtml(mp.nama)}</option>`).join('')}
+                      </select>
+                    </div>
+                    ${formData.petugas.length > 1 ? `<button type="button" onclick="removePetugasItem(${idx})" class="text-xs text-red-600 hover:underline shrink-0">Hapus</button>` : ''}
                   </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <input type="text" placeholder="Nama" value="${escapeAttr(p.nama)}" oninput="updatePetugasItem(${idx}, 'nama', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white" />
-                    <input type="text" placeholder="NIP" value="${escapeAttr(p.nip)}" oninput="updatePetugasItem(${idx}, 'nip', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-mono bg-white" />
-                    <input type="text" placeholder="Pangkat/Golongan" value="${escapeAttr(p.golongan)}" oninput="updatePetugasItem(${idx}, 'golongan', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white" />
-                    <input type="text" placeholder="Jabatan" value="${escapeAttr(p.jabatan)}" oninput="updatePetugasItem(${idx}, 'jabatan', this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white" />
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap &amp; Gelar</label>
+                      <input type="text" placeholder="Contoh: Masrur Ridwan, S.H." value="${escapeAttr(p.nama)}" oninput="updatePetugasItem(${idx}, 'nama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIP (Isi "-" jika Non-ASN)</label>
+                      <input type="text" placeholder="Contoh: 199909292025051004 atau -" value="${escapeAttr(p.nip)}" oninput="updatePetugasItem(${idx}, 'nip', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Pangkat / Golongan Ruang</label>
+                      <input type="text" placeholder="Contoh: Penata Muda (III/a) atau -" value="${escapeAttr(p.golongan)}" oninput="updatePetugasItem(${idx}, 'golongan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Jabatan</label>
+                      <input type="text" placeholder="Contoh: Kepala KUA / Penghulu / Penyuluh" value="${escapeAttr(p.jabatan)}" oninput="updatePetugasItem(${idx}, 'jabatan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Unit Kerja / Satuan Organisasi</label>
+                      <input type="text" placeholder="Contoh: KUA Seberuang" value="${escapeAttr(p.unit)}" oninput="updatePetugasItem(${idx}, 'unit', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                    </div>
                   </div>
                 </div>
               `).join('')}
@@ -3403,12 +3586,14 @@
             <div style="font-weight:bold; margin-bottom:4px;">Tertulis</div>
             <div style="font-weight:bold; margin-left:12px;">SUAMI</div>
             <table class="biodata-table" style="margin-left:12px; margin-bottom:6px;">
+              ${formData.tertulisSuamiNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisSuamiNik)}</td></tr>` : ''}
               <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisSuamiNama)}</td></tr>
               <tr><td>Bin</td><td>:</td><td>${escapeHtml(formData.tertulisSuamiBin)}</td></tr>
               <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.tertulisSuamiTtl)}</td></tr>
             </table>
             <div style="font-weight:bold; margin-left:12px;">ISTRI</div>
             <table class="biodata-table" style="margin-left:12px; margin-bottom:10px;">
+              ${formData.tertulisIstriNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisIstriNik)}</td></tr>` : ''}
               <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisIstriNama)}</td></tr>
               <tr><td>Binti</td><td>:</td><td>${escapeHtml(formData.tertulisIstriBinti)}</td></tr>
               <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.tertulisIstriTtl)}</td></tr>
@@ -3417,12 +3602,14 @@
             <div style="font-weight:bold; margin-bottom:4px;">Seharusnya adalah</div>
             <div style="font-weight:bold; margin-left:12px;">SUAMI</div>
             <table class="biodata-table" style="margin-left:12px; margin-bottom:6px;">
+              ${formData.seharusnyaSuamiNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaSuamiNik)}</td></tr>` : ''}
               <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaSuamiNama)}</td></tr>
               <tr><td>Bin</td><td>:</td><td>${escapeHtml(formData.seharusnyaSuamiBin)}</td></tr>
               <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.seharusnyaSuamiTtl)}</td></tr>
             </table>
             <div style="font-weight:bold; margin-left:12px;">ISTRI</div>
             <table class="biodata-table" style="margin-left:12px; margin-bottom:12px;">
+              ${formData.seharusnyaIstriNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaIstriNik)}</td></tr>` : ''}
               <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaIstriNama)}</td></tr>
               <tr><td>Binti</td><td>:</td><td>${escapeHtml(formData.seharusnyaIstriBinti)}</td></tr>
               <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.seharusnyaIstriTtl)}</td></tr>
@@ -3449,8 +3636,8 @@
           : [formData.alasanTolak1, formData.alasanTolak2].filter(s => s && s.trim() !== '');
 
         const syaratHtml = syaratArr.length > 0
-          ? syaratArr.map((item, idx) => `<div style="padding-left:28px; margin-top:${idx === 0 ? '3px' : '1px'};">${syaratArr.length > 1 ? `${idx + 1}. ` : ''}${escapeHtml(item)}</div>`).join('')
-          : `<div style="padding-left:28px; margin-top:3px;">.........................................................</div>`;
+          ? syaratArr.map((item, idx) => `<div style="padding-left:28px; margin-top:${idx === 0 ? '3px' : '1px'};">${idx + 1}. ${escapeHtml(item)}</div>`).join('')
+          : `<div style="padding-left:28px; margin-top:3px;">1. .........................................................</div>`;
 
         const tolakHtml = tolakArr.length > 0
           ? tolakArr.map((item, idx) => `<div style="padding-left:28px; margin-top:${idx === 0 ? '3px' : '1px'};">${idx + 1}. ${escapeHtml(item)}</div>`).join('')
@@ -3542,9 +3729,9 @@
                 <td>
                   ${formData.petugas.map((p, idx) => `
                     <table style="width:100%; border-collapse:collapse; margin-bottom:6px;">
-                      <tr><td style="width:125px;">${formData.petugas.length > 1 ? `${idx + 1}. ` : ''}Nama</td><td style="width:12px;">:</td><td><strong>${escapeHtml(p.nama)}</strong></td></tr>
+                      <tr><td style="width:165px;">${formData.petugas.length > 1 ? `${idx + 1}. ` : ''}Nama</td><td style="width:12px;">:</td><td><strong>${escapeHtml(p.nama)}</strong></td></tr>
                       <tr><td style="${formData.petugas.length > 1 ? 'padding-left:14px;' : ''}">NIP</td><td>:</td><td>${escapeHtml(p.nip)}</td></tr>
-                      <tr><td style="${formData.petugas.length > 1 ? 'padding-left:14px;' : ''}">Golongan</td><td>:</td><td>${escapeHtml(p.golongan)}</td></tr>
+                      <tr><td style="${formData.petugas.length > 1 ? 'padding-left:14px;' : ''}">Pangkat / Golongan</td><td>:</td><td>${escapeHtml(p.golongan)}</td></tr>
                       <tr><td style="${formData.petugas.length > 1 ? 'padding-left:14px;' : ''}">Jabatan</td><td>:</td><td>${escapeHtml(p.jabatan)}</td></tr>
                       <tr><td style="${formData.petugas.length > 1 ? 'padding-left:14px;' : ''}">Unit Kerja</td><td>:</td><td>${escapeHtml(p.unit)}</td></tr>
                     </table>
@@ -4158,19 +4345,25 @@
         const sourceCanvas = document.getElementById('surat-canvas');
         const nomorClean = (document.getElementById('num-full').value || 'Surat_KUA').replace(/[/\\?%*:|"<>]/g, '_');
         await renderElementToExactPdf(sourceCanvas, currentPaper, `${nomorClean}.pdf`, false);
-        showToast('File PDF berhasil diunduh!', 'success');
+        showToast('File PDF berhasil diunduh sesuai pratinjau!', 'success');
       } catch (err) {
         console.error('PDF Error:', err);
-        showToast('Gagal mengunduh PDF. Silakan coba tombol Print.', 'error');
+        showToast('Gagal membuat file PDF.', 'error');
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalHtml;
       }
     }
 
-    function printSurat() {
-      const content = document.getElementById('surat-canvas').outerHTML;
-      const pageSize = currentPaper === 'f4' ? '215mm 330mm' : 'A4';
+    function printCanvasElement(canvasId, paperType, docTitle) {
+      const targetEl = document.getElementById(canvasId);
+      if (!targetEl) return;
+      const clone = targetEl.cloneNode(true);
+      clone.style.transform = 'none';
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+      const content = clone.outerHTML;
+      const pageSize = paperType === 'f4' ? '215mm 330mm' : 'A4';
       const printWin = window.open('', '_blank', 'width=900,height=1000');
       if (!printWin) {
         window.print();
@@ -4180,7 +4373,7 @@
         <!DOCTYPE html>
         <html>
         <head>
-          <title>Cetak Surat - KUA Seberuang</title>
+          <title>${escapeHtml(docTitle || 'Cetak Dokumen - KUA Seberuang')}</title>
           <style>
             @page { size: ${pageSize}; margin: 0; }
             body { margin: 0; padding: 0; background: #fff; color: #000; }
@@ -4206,6 +4399,10 @@
       setTimeout(() => {
         printWin.print();
       }, 350);
+    }
+
+    function printSurat() {
+      printCanvasElement('surat-canvas', currentPaper, 'Cetak Surat - KUA Seberuang');
     }
 
     /**
@@ -4992,54 +5189,7 @@
           </table>
         </div>
       `;
-    }
-
-    async function exportRekapToWord() {
-      const canvas = document.getElementById('rekap-canvas');
-      const clone = canvas.cloneNode(true);
-      const pngLogo = await getLogoAsPngDataUrl();
-      if (pngLogo) {
-        const svgEl = clone.querySelector('#kemenag-logo-svg');
-        if (svgEl) {
-          const img = document.createElement('img');
-          img.src = pngLogo;
-          img.width = 84;
-          img.height = 84;
-          svgEl.replaceWith(img);
-        }
-      }
-
-      const jenis = document.getElementById('rekap-jenis')?.value || 'keluar';
-      const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
-      const tahun = document.getElementById('rekap-tahun')?.value || '2026';
-
-      const docHtml = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset="utf-8">
-          <style>
-            @page WordSection1 { size: 21.5cm 33.0cm; margin: 1.5cm 2.0cm 2.0cm 2.0cm; }
-            div.WordSection1 { page: WordSection1; }
-            body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #000; }
-            .kop-border { border-bottom: 3px double #000; padding-bottom: 6px; margin-bottom: 14px; }
-            .surat-table { width: 100%; border-collapse: collapse; }
-            .surat-table th, .surat-table td { border: 1px solid #000; padding: 5px 6px; font-size: 10pt; vertical-align: top; }
-          </style>
-        </head>
-        <body><div class="WordSection1">${clone.innerHTML}</div></body>
-        </html>
-      `;
-
-      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Rekap_${jenis}_${periode}_${tahun}_KUA_Seberuang.doc`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('File Word Rekapitulasi berhasil diunduh!', 'success');
+      requestAnimationFrame(applyRekapZoom);
     }
 
     async function downloadRekapPdf() {
@@ -5054,7 +5204,7 @@
         const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
         const tahun = document.getElementById('rekap-tahun')?.value || '2026';
 
-        await renderElementToExactPdf(rekapCanvas, 'f4', `Rekap_${jenis}_${periode}_${tahun}_KUA_Seberuang.pdf`, false);
+        await renderElementToExactPdf(rekapCanvas, rekapPaper, `Rekap_${jenis}_${periode}_${tahun}_KUA_Seberuang.pdf`, false);
         showToast('File PDF Rekapitulasi berhasil diunduh!', 'success');
       } catch (err) {
         console.error('Rekap PDF Error:', err);
@@ -5097,7 +5247,7 @@
 
         const coverPdfBytes = await renderElementToExactPdf(
           document.getElementById('rekap-canvas'),
-          'f4',
+          rekapPaper,
           'cover.pdf',
           true
         );
@@ -5177,7 +5327,7 @@
         // 1. Render halaman sampul / daftar isi Rekap Agenda Surat Keluar sebagai halaman pertama
         const coverPdfBytes = await renderElementToExactPdf(
           document.getElementById('rekap-canvas'),
-          'f4',
+          rekapPaper,
           'cover.pdf',
           true
         );
@@ -5220,222 +5370,6 @@
         console.error('Merge PDF Keluar Error:', err);
         showToast('Gagal menggabungkan PDF surat keluar.', 'error');
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    }
-
-    async function downloadMergedSuratMasukPdf() {
-      const btn = document.getElementById('btn-merge-masuk-pdf');
-      if (!btn) return;
-      const origHtml = btn.innerHTML;
-      const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
-      const targetYear = parseInt(document.getElementById('rekap-tahun')?.value, 10) || new Date().getFullYear();
-
-      const filteredRows = suratMasukList
-        .filter(it => matchPeriode(it.tglTerima, periode, targetYear))
-        .slice()
-        .reverse();
-
-      const pdfRows = filteredRows.filter(it => !!it.pdfDataUrl);
-      if (pdfRows.length === 0) {
-        showToast('Belum ada lampiran file PDF surat masuk pada periode ini.', 'info');
-        return;
-      }
-
-      if (typeof PDFLib === 'undefined') {
-        showToast('Library penggabung PDF (pdf-lib) belum siap. Periksa koneksi internet.', 'error');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menggabungkan PDF...';
-
-      const offscreenHost = document.createElement('div');
-      offscreenHost.style.position = 'fixed';
-      offscreenHost.style.left = '-10000px';
-      offscreenHost.style.top = '0';
-      offscreenHost.style.background = '#ffffff';
-
-      try {
-        const { PDFDocument } = PDFLib;
-        const mergedPdf = await PDFDocument.create();
-
-        const clone = document.getElementById('rekap-canvas').cloneNode(true);
-        clone.style.boxShadow = 'none';
-        clone.style.margin = '0';
-
-        const pngLogo = await getLogoAsPngDataUrl();
-        if (pngLogo) {
-          const svgEl = clone.querySelector('#kemenag-logo-svg');
-          if (svgEl) {
-            const img = document.createElement('img');
-            img.src = pngLogo;
-            img.style.width = '84px';
-            img.style.height = '84px';
-            img.style.display = 'block';
-            img.style.margin = '0 auto';
-            svgEl.replaceWith(img);
-          }
-        }
-
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
-
-        const coverPdfBytes = await html2pdf().set({
-          margin: 0,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: [215, 330], orientation: 'portrait' }
-        }).from(clone).outputPdf('arraybuffer');
-
-        const coverDoc = await PDFDocument.load(coverPdfBytes);
-        const coverPages = await mergedPdf.copyPages(coverDoc, coverDoc.getPageIndices());
-        coverPages.forEach(p => mergedPdf.addPage(p));
-
-        for (const item of pdfRows) {
-          try {
-            const base64Part = item.pdfDataUrl.split(',')[1];
-            if (!base64Part) continue;
-            const binaryStr = atob(base64Part);
-            const bytes = new Uint8Array(binaryStr.length);
-            for (let i = 0; i < binaryStr.length; i++) {
-              bytes[i] = binaryStr.charCodeAt(i);
-            }
-            const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-            const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
-            copiedPages.forEach(p => mergedPdf.addPage(p));
-          } catch (itemErr) {
-            console.warn('Gagal menyisipkan PDF surat masuk ' + item.agenda, itemErr);
-          }
-        }
-
-        const mergedBytes = await mergedPdf.save();
-        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Akumulasi_Surat_Masuk_${periode}_${targetYear}_KUA_Seberuang.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast(`Berhasil menggabungkan Lembar Rekap + ${pdfRows.length} file PDF Surat Masuk!`, 'success');
-      } catch (err) {
-        console.error('Merge PDF Error:', err);
-        showToast('Gagal menggabungkan PDF surat masuk.', 'error');
-      } finally {
-        if (offscreenHost.parentNode) offscreenHost.parentNode.removeChild(offscreenHost);
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    }
-
-    async function downloadMergedSuratKeluarPdf() {
-      const btn = document.getElementById('btn-merge-keluar-pdf');
-      if (!btn) return;
-      const origHtml = btn.innerHTML;
-      const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
-      const targetYear = parseInt(document.getElementById('rekap-tahun')?.value, 10) || new Date().getFullYear();
-
-      const filteredRows = archiveList
-        .filter(it => matchPeriode(it.tanggal, periode, targetYear))
-        .slice()
-        .reverse();
-
-      const pdfRows = filteredRows.filter(it => !!it.signedPdfDataUrl);
-      if (pdfRows.length === 0) {
-        showToast('Belum ada file PDF surat keluar bertanda tangan yang diunggah pada periode ini. Unggah melalui tab Arsip Keluar.', 'info');
-        return;
-      }
-
-      if (typeof PDFLib === 'undefined') {
-        showToast('Library penggabung PDF (pdf-lib) belum siap. Periksa koneksi internet.', 'error');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menggabungkan PDF TTD...';
-
-      const offscreenHost = document.createElement('div');
-      offscreenHost.style.position = 'fixed';
-      offscreenHost.style.left = '-10000px';
-      offscreenHost.style.top = '0';
-      offscreenHost.style.background = '#ffffff';
-
-      try {
-        const { PDFDocument } = PDFLib;
-        const mergedPdf = await PDFDocument.create();
-
-        // 1. Render halaman sampul / daftar isi Rekap Agenda Surat Keluar sebagai halaman pertama
-        const clone = document.getElementById('rekap-canvas').cloneNode(true);
-        clone.style.boxShadow = 'none';
-        clone.style.margin = '0';
-
-        const pngLogo = await getLogoAsPngDataUrl();
-        if (pngLogo) {
-          const svgEl = clone.querySelector('#kemenag-logo-svg');
-          if (svgEl) {
-            const img = document.createElement('img');
-            img.src = pngLogo;
-            img.style.width = '84px';
-            img.style.height = '84px';
-            img.style.display = 'block';
-            img.style.margin = '0 auto';
-            svgEl.replaceWith(img);
-          }
-        }
-
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
-
-        const coverPdfBytes = await html2pdf().set({
-          margin: 0,
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: [215, 330], orientation: 'portrait' }
-        }).from(clone).outputPdf('arraybuffer');
-
-        const coverDoc = await PDFDocument.load(coverPdfBytes);
-        const coverPages = await mergedPdf.copyPages(coverDoc, coverDoc.getPageIndices());
-        coverPages.forEach(p => mergedPdf.addPage(p));
-
-        // 2. Gabungkan setiap lampiran file PDF Surat Keluar bertanda tangan pada periode terpilih
-        for (const item of pdfRows) {
-          try {
-            const base64Part = item.signedPdfDataUrl.split(',')[1];
-            if (!base64Part) continue;
-            const binaryStr = atob(base64Part);
-            const bytes = new Uint8Array(binaryStr.length);
-            for (let i = 0; i < binaryStr.length; i++) {
-              bytes[i] = binaryStr.charCodeAt(i);
-            }
-            const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-            const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
-            copiedPages.forEach(p => mergedPdf.addPage(p));
-          } catch (itemErr) {
-            console.warn('Gagal menyisipkan PDF surat keluar ' + item.nomorSurat, itemErr);
-          }
-        }
-
-        const mergedBytes = await mergedPdf.save();
-        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Akumulasi_Surat_Keluar_TTD_${periode}_${targetYear}_KUA_Seberuang.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast(`Berhasil menggabungkan Lembar Rekap + ${pdfRows.length} file PDF Surat Keluar Bertanda Tangan!`, 'success');
-      } catch (err) {
-        console.error('Merge PDF Keluar Error:', err);
-        showToast('Gagal menggabungkan PDF surat keluar.', 'error');
-      } finally {
-        if (offscreenHost.parentNode) offscreenHost.parentNode.removeChild(offscreenHost);
         btn.disabled = false;
         btn.innerHTML = origHtml;
       }
@@ -5977,55 +5911,7 @@
           </table>
         </div>
       `;
-    }
-
-    async function exportLckbToWord() {
-      const canvas = document.getElementById('lckb-canvas');
-      const clone = canvas.cloneNode(true);
-      const pngLogo = await getLogoAsPngDataUrl();
-      if (pngLogo) {
-        const svgEl = clone.querySelector('#kemenag-logo-svg');
-        if (svgEl) {
-          const img = document.createElement('img');
-          img.src = pngLogo;
-          img.width = 84;
-          img.height = 84;
-          svgEl.replaceWith(img);
-        }
-      }
-
-      const bulan = document.getElementById('lckb-bulan')?.value || 'NOVEMBER';
-      const tahun = document.getElementById('lckb-tahun')?.value || '2026';
-      const namaClean = (document.getElementById('lckb-nama')?.value || 'Pegawai').replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '_');
-
-      const docHtml = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset="utf-8">
-          <style>
-            @page WordSection1 { size: 21.5cm 33.0cm; margin: 1.5cm 2.0cm 2.0cm 2.0cm; }
-            div.WordSection1 { page: WordSection1; }
-            body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #000; }
-            .kop-border { border-bottom: 3px double #000; padding-bottom: 6px; margin-bottom: 14px; }
-            .surat-table { width: 100%; border-collapse: collapse; }
-            .surat-table th, .surat-table td { border: 1px solid #000; padding: 5px 7px; font-size: 11pt; vertical-align: top; }
-            .biodata-table td { padding: 2px 4px; font-size: 11pt; vertical-align: top; }
-          </style>
-        </head>
-        <body><div class="WordSection1">${clone.innerHTML}</div></body>
-        </html>
-      `;
-
-      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Laporan_Capaian_Kinerja_${bulan}_${tahun}_${namaClean}.doc`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('File Word LCKB berhasil diunduh!', 'success');
+      requestAnimationFrame(applyLckbZoom);
     }
 
     async function downloadLckbPdf() {
@@ -6040,7 +5926,7 @@
         const tahun = document.getElementById('lckb-tahun')?.value || '2026';
         const namaClean = (document.getElementById('lckb-nama')?.value || 'Pegawai').replace(/[^a-zA-Z0-9\s]/g, '').trim().replace(/\s+/g, '_');
 
-        await renderElementToExactPdf(lckbCanvas, 'f4', `Laporan_Capaian_Kinerja_${bulan}_${tahun}_${namaClean}.pdf`, false);
+        await renderElementToExactPdf(lckbCanvas, lckbPaper, `Laporan_Capaian_Kinerja_${bulan}_${tahun}_${namaClean}.pdf`, false);
         showToast('File PDF LCKB berhasil diunduh!', 'success');
       } catch (err) {
         console.error('LCKB PDF Error:', err);
