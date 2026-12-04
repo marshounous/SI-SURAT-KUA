@@ -53,21 +53,25 @@
       color: #000000;
     }
 
-    /* Ukuran Kertas Standar Dinas */
+    /* Ukuran Kertas Standar Dinas (Terkunci Presisi agar Layout Isi Tidak Berubah Saat Zoom) */
     .paper-a4 {
       width: 210mm;
+      min-width: 210mm;
+      max-width: 210mm;
       min-height: 297mm;
       padding: 15mm 20mm 20mm 20mm;
       box-sizing: border-box;
-      flex: 0 0 auto;
+      flex-shrink: 0;
     }
 
     .paper-f4 {
       width: 215mm;
+      min-width: 215mm;
+      max-width: 215mm;
       min-height: 330mm;
       padding: 15mm 20mm 20mm 20mm;
       box-sizing: border-box;
-      flex: 0 0 auto;
+      flex-shrink: 0;
     }
 
     /* Garis Kop Surat Ganda Resmi Kemenag */
@@ -134,55 +138,47 @@
     }
 
     /* Print Styles: Hanya mencetak lembar surat secara presisi */
-@media print {
-  @page {
-    margin: 0;
-  }
-
-  body {
-    background: #ffffff !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  #print-wrapper {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    overflow: visible !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: #ffffff !important;
-  }
-
-  #surat-canvas {
-    box-sizing: border-box !important;
-    box-shadow: none !important;
-    margin: 0 auto !important;
-    transform: none !important;
-    max-width: none !important;
-  }
-
-  #surat-canvas.paper-f4 {
-    width: 215mm !important;
-    min-height: 330mm !important;
-  }
-
-  #surat-canvas.paper-a4 {
-    width: 210mm !important;
-    min-height: 297mm !important;
-  }
-
-  .surat-table th {
-    background-color: transparent !important;
-    -webkit-print-color-adjust: exact;
-  }
-}
+    @media print {
+      @page {
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-wrapper {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      #surat-zoom-spacer {
+        width: auto !important;
+        height: auto !important;
+        min-height: auto !important;
+      }
+      #surat-canvas {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+      }
+      .surat-table th {
+        background-color: transparent !important;
+        -webkit-print-color-adjust: exact;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -565,6 +561,17 @@
               <button type="button" id="btn-paper-f4" onclick="setPaperSize('f4')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-xs transition">F4 / Folio</button>
               <button type="button" id="btn-paper-a4" onclick="setPaperSize('a4')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">A4</button>
             </div>
+            <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200" title="Perbesar / Perkecil Perspektif Melihat Kertas">
+              <button type="button" onclick="adjustPreviewZoom(-0.1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-emerald-800 transition" title="Lihat dari Jauh (Zoom Out)">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+              </button>
+              <button type="button" id="btn-zoom-reset" onclick="resetPreviewZoom()" class="px-2 py-1.5 rounded-lg text-xs font-mono font-bold text-emerald-900 hover:bg-white transition min-w-[52px] text-center" title="Kembalikan Jarak Pandang ke 100%">
+                100%
+              </button>
+              <button type="button" onclick="adjustPreviewZoom(0.1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white hover:text-emerald-800 transition" title="Lihat dari Dekat (Zoom In)">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </button>
+            </div>
             <span id="typography-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
               <i class="fa-solid fa-font text-emerald-700"></i><span>Kop: <strong>Arial 14/12/9pt</strong> • Isi: <strong>Arial 11pt</strong></span>
             </span>
@@ -587,9 +594,11 @@
         </div>
 
         <!-- Area Kertas Live Preview -->
-        <div id="print-wrapper" class="bg-slate-300/80 rounded-2xl p-3 sm:p-6 overflow-x-auto flex justify-center border border-slate-300 min-h-[750px]">
-          <div id="surat-canvas" class="paper-f4 bg-white shadow-xl transition-all duration-200">
-            <!-- Isi Surat di-render oleh JavaScript di sini -->
+        <div id="print-wrapper" class="bg-slate-300/80 rounded-2xl p-3 sm:p-6 overflow-auto grid place-items-start border border-slate-300 min-h-[750px]">
+          <div id="surat-zoom-spacer" class="relative mx-auto shrink-0">
+            <div id="surat-canvas" class="paper-f4 bg-white shadow-xl origin-top-left">
+              <!-- Isi Surat di-render oleh JavaScript di sini -->
+            </div>
           </div>
         </div>
 
@@ -1439,6 +1448,7 @@
     let pendingSuratMasukPdf = null;
     let currentTemplate = 'pengantar';
     let currentPaper = 'f4';
+    let previewZoom = 1.0;
     let formData = {};
     let activePengantarPreset = '';
     let autoInputCloudTimer = null;
@@ -1565,6 +1575,42 @@
         }
       }
       renderPreview();
+      applyPreviewZoom();
+    }
+
+    function applyPreviewZoom() {
+      const canvas = document.getElementById('surat-canvas');
+      const spacer = document.getElementById('surat-zoom-spacer');
+      const labelBtn = document.getElementById('btn-zoom-reset');
+      if (!canvas) return;
+
+      // Ukur dimensi alami kertas (100% scale) secara presisi agar isi di dalam kertas tidak pernah berubah layout/reflow
+      const naturalWidth = canvas.offsetWidth || (currentPaper === 'f4' ? 813 : 794);
+      const naturalHeight = canvas.offsetHeight || (currentPaper === 'f4' ? 1247 : 1123);
+
+      canvas.style.transformOrigin = 'top left';
+      canvas.style.transform = `scale(${previewZoom})`;
+
+      if (labelBtn) {
+        labelBtn.textContent = `${Math.round(previewZoom * 100)}%`;
+      }
+
+      if (spacer) {
+        spacer.style.width = `${Math.round(naturalWidth * previewZoom)}px`;
+        spacer.style.height = `${Math.round(naturalHeight * previewZoom)}px`;
+        spacer.style.minHeight = `${Math.round(naturalHeight * previewZoom)}px`;
+      }
+    }
+
+    function adjustPreviewZoom(delta) {
+      const nextZoom = Math.min(1.6, Math.max(0.5, Math.round((previewZoom + delta) * 10) / 10));
+      previewZoom = nextZoom;
+      applyPreviewZoom();
+    }
+
+    function resetPreviewZoom() {
+      previewZoom = 1.0;
+      applyPreviewZoom();
     }
 
     function parseDateDDMMYYYY(dateStr) {
@@ -3888,6 +3934,7 @@
       }
 
       canvas.innerHTML = bodyHtml;
+      requestAnimationFrame(applyPreviewZoom);
     }
 
     /**
@@ -4000,7 +4047,7 @@
         const clone = sourceCanvas.cloneNode(true);
         clone.style.boxShadow = 'none';
         clone.style.margin = '0';
-
+        clone.style.transform = 'none';
         const pngLogo = await getLogoAsPngDataUrl();
         if (pngLogo) {
           const svgEl = clone.querySelector('#kemenag-logo-svg');
