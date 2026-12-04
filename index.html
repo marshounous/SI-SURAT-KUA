@@ -313,6 +313,14 @@
           </p>
         </div>
 
+        <div id="popup-drive-files-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-800"><i class="fa-solid fa-folder-open text-amber-500 mr-1"></i>Isi File Terbaca di Folder Google Drive:</span>
+            <span id="popup-drive-files-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">0 File</span>
+          </div>
+          <div id="popup-drive-files-list" class="max-h-28 overflow-y-auto divide-y divide-slate-200/70 text-[11px] text-slate-700"></div>
+        </div>
+
         <div class="grid grid-cols-2 gap-3 pt-1">
           <button type="button" onclick="pullFromGoogleDrive(false)" class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data dari Cloud
@@ -518,7 +526,7 @@
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mode Tanda Tangan</label>
               <select id="ttd-tte-mode" onchange="renderPreview()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white">
                 <option value="basah">Tanda Tangan Basah / Cap</option>
-                <option value="srikandi">TTE Srikandi (${ttd_pengirim})</option>
+                <option value="srikandi">TTE Srikandi (&#36;{ttd_pengirim})</option>
               </select>
             </div>
             <div>
@@ -584,8 +592,8 @@
             <button type="button" id="btn-download-pdf" onclick="downloadPdfSurat()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
               <i class="fa-solid fa-file-pdf"></i> <span>PDF</span>
             </button>
-            <button type="button" onclick="printSurat()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
-              <i class="fa-solid fa-print"></i>
+            <button type="button" id="btn-print-surat" onclick="printCanvasElement('surat-canvas', currentPaper, 'Cetak Surat - KUA Seberuang', 'btn-print-surat')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
+              <i class="fa-solid fa-print"></i> <span>Cetak</span>
             </button>
           </div>
         </div>
@@ -985,7 +993,7 @@
             </button>
           </div>
         </div>
-        <button type="button" onclick="printCanvasElement('rekap-canvas', rekapPaper, 'Cetak Rekap Agenda - KUA Seberuang')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
+        <button type="button" id="btn-print-rekap" onclick="printCanvasElement('rekap-canvas', rekapPaper, 'Cetak Rekap Agenda - KUA Seberuang', 'btn-print-rekap')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
           <i class="fa-solid fa-print"></i> <span>Cetak</span>
         </button>
       </div>
@@ -1130,8 +1138,8 @@
             <button type="button" onclick="downloadLckbPdf()" id="btn-lckb-pdf" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-xs">
               <i class="fa-solid fa-file-pdf"></i> <span>PDF</span>
             </button>
-            <button type="button" onclick="printCanvasElement('lckb-canvas', lckbPaper, 'Cetak LCKB - KUA Seberuang')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
-              <i class="fa-solid fa-print"></i>
+            <button type="button" id="btn-print-lckb" onclick="printCanvasElement('lckb-canvas', lckbPaper, 'Cetak LCKB - KUA Seberuang', 'btn-print-lckb')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs" title="Cetak Langsung">
+              <i class="fa-solid fa-print"></i> <span>Cetak</span>
             </button>
           </div>
         </div>
@@ -1368,93 +1376,74 @@
           <path d="M84,56 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
           <path d="M72,66 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
           <path d="M84,74 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M61,79 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M74,87 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M53,94 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M67,101 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M49,110 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M64,117 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M50,127 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M65,133 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M55,144 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
-          <path d="M69,149 c-4,-3 -8,1 -5,5 c-4,2 -1,7 4,5 c4,3 8,-1 5,-5 c3,-3 0,-7 -4,-5 z"/>
         </g>
-
-        <!-- Tangkai Padi (Kanan - Butir Padi Kuning Keemasan) -->
-        <path d="M152,164 C174,136 173,94 134,58" fill="none" stroke="#eab308" stroke-width="2.8" stroke-linecap="round"/>
-        <g fill="#f59e0b" stroke="#451a03" stroke-width="1.1">
-          <ellipse cx="133" cy="56" rx="3.5" ry="7.5" transform="rotate(-35 133 56)"/>
-          <ellipse cx="145" cy="63" rx="3.8" ry="8" transform="rotate(35 145 63)"/>
-          <ellipse cx="134" cy="70" rx="3.8" ry="8" transform="rotate(-45 134 70)"/>
-          <ellipse cx="155" cy="75" rx="3.8" ry="8.5" transform="rotate(42 155 75)"/>
-          <ellipse cx="142" cy="82" rx="3.8" ry="8.5" transform="rotate(-38 142 82)"/>
-          <ellipse cx="163" cy="89" rx="3.8" ry="8.5" transform="rotate(48 163 89)"/>
-          <ellipse cx="149" cy="96" rx="3.8" ry="8.5" transform="rotate(-30 149 96)"/>
-          <ellipse cx="168" cy="105" rx="3.8" ry="8.5" transform="rotate(55 168 105)"/>
-          <ellipse cx="153" cy="112" rx="3.8" ry="8.5" transform="rotate(-22 153 112)"/>
-          <ellipse cx="169" cy="122" rx="3.8" ry="8.5" transform="rotate(62 169 122)"/>
-          <ellipse cx="154" cy="128" rx="3.8" ry="8.5" transform="rotate(-15 154 128)"/>
-          <ellipse cx="166" cy="138" rx="3.8" ry="8.5" transform="rotate(68 166 138)"/>
-          <ellipse cx="151" cy="144" rx="3.8" ry="8.5" transform="rotate(-8 151 144)"/>
-          <ellipse cx="159" cy="153" rx="3.8" ry="8.5" transform="rotate(72 159 153)"/>
-        </g>
-
-        <!-- Rehal (Penyangga Kitab Suci Hitam-Putih Bersilang) -->
-        <polygon points="88,136 132,136 144,156 76,156" fill="#000000"/>
-        <line x1="76" y1="154" x2="143" y2="120" stroke="#000000" stroke-width="8.5" stroke-linecap="round"/>
-        <line x1="144" y1="154" x2="77" y2="120" stroke="#000000" stroke-width="8.5" stroke-linecap="round"/>
-        <line x1="76" y1="154" x2="143" y2="120" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-        <line x1="144" y1="154" x2="77" y2="120" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-
-        <!-- Kitab Suci Al-Qur'an Terbuka -->
-        <path d="M67,95 L72,125 Q92,118 110,128 Q128,118 148,125 L153,95 L148,93 L143,120 Q126,114 110,123 Q94,114 77,120 L72,93 Z" fill="#d97706" stroke="#000000" stroke-width="1.4"/>
-        <path d="M72,90 Q91,83 110,94 L110,123 Q94,113 77,120 Z" fill="url(#quranGradLeft)" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M110,94 Q129,83 148,90 L143,120 Q126,113 110,123 Z" fill="url(#quranGradRight)" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
-        <!-- Garis-garis tulisan halus pada halaman kiri & kanan -->
-        <path d="M80,97 Q92,93 103,98 M81,103 Q92,99 103,104 M82,109 Q92,105 103,110 M83,114 Q92,110 103,115" fill="none" stroke="#1c1917" stroke-width="1.25" stroke-linecap="round"/>
-        <path d="M117,98 Q128,93 140,97 M117,104 Q128,99 139,103 M117,110 Q128,105 138,109 M117,115 Q128,110 137,114" fill="none" stroke="#1c1917" stroke-width="1.25" stroke-linecap="round"/>
-
-        <!-- Pita Putih Melengkung IKHLAS BERAMAL -->
-        <path d="M35,157 L52,163 L48,176 L37,179 L43,168 Z" fill="#e5e7eb" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M185,157 L168,163 L172,176 L183,179 L177,168 Z" fill="#e5e7eb" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M46,161 Q110,192 174,161 L167,183 Q110,210 53,183 Z" fill="#ffffff" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
-        <path id="ribbon-text-path" d="M55,177 Q110,202 165,177" fill="none"/>
-        <text font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#000000" letter-spacing="0.6">
-          <textPath href="#ribbon-text-path" startOffset="50%" text-anchor="middle">IKHLAS BERAMAL</textPath>
-        </text>
       </svg>
     `;
 
-    // Default Master Data KUA Seberuang
-    const DEFAULT_GDRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwurTgZBOE56wltx_hgo3355VdA-697Is0o_yGXhcCKhpbc4ogcU6mhwtXhBMeilD01/exec';
+    const DEFAULT_GDRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzQDZpkZuq2gufh0TzXNGSByRntWOOEK7ulAyRuWPyeAUi-SKp07GfyXC61Z0AAXXXu/exec';
+
+    function isValidAppsScriptExecUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      const clean = url.trim();
+      if (!clean.startsWith('https://script.google.com/macros/s/') || !clean.endsWith('/exec')) {
+        return false;
+      }
+      // Hanya blokir jika masih berisi titik-titik contoh ("...") atau placeholder lama
+      if (clean.includes('...') || clean.includes('AKfycbz-kua-seberuang')) {
+        return false;
+      }
+      return true;
+    }
 
     const DEFAULT_MASTER_DATA = {
       kementerian: 'KEMENTERIAN AGAMA REPUBLIK INDONESIA',
       kabupaten: 'KANTOR KEMENTERIAN AGAMA KABUPATEN KAPUAS HULU',
-      namaKua: 'KANTOR URUSAN AGAMA SEBERUANG',
+      namaKua: 'KANTOR URUSAN AGAMA KECAMATAN SEBERUANG',
       kodeKua: 'Kua.14.12.16',
-      alamat: 'Jalan Tanjung Pura, Sejiram, Kec. Seberuang, Kabupaten Kapuas Hulu, Kalimantan Barat 78772',
-      email: 'seberuangkua@gmail.com',
+      alamat: 'Jl. Lintas Selatan Dusun Tanjung Raya Desa Pala Kota Kec. Seberuang 78754',
+      email: 'kuaseberuang@gmail.com',
       tempat: 'Seberuang',
       kepalaNama: 'Masrur Ridwan, S.H.',
       kepalaNip: '199909292025051004',
       nextUrut: '067',
-      nextUrutByYear: {
-        '2026': '067'
-      },
+      nextUrutByYear: { '2026': '067' },
       customLogoBase64: '',
       gdriveFolderId: '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld',
       gdriveWebhookUrl: DEFAULT_GDRIVE_WEBHOOK_URL,
       pegawai: [
-        { nama: 'Masrur Ridwan, S.H.', nip: '19990929 202505 1 004', golongan: 'Penata Muda (III/a)', jabatan: 'Kepala KUA Seberuang / Penghulu Ahli Pertama', unit: 'KUA Seberuang' },
-        { nama: 'Saripudin, S.Kom.I', nip: '-', golongan: '-', jabatan: 'Penyuluh Agama Islam', unit: 'KUA Seberuang' },
-        { nama: 'Zairin', nip: '-', golongan: '-', jabatan: 'Pengadministrasi Perkantoran', unit: 'KUA Seberuang' },
-        { nama: 'Sahrul Hairi', nip: '-', golongan: '-', jabatan: 'Pengadministrasi Perkantoran', unit: 'KUA Seberuang' }
+        {
+          nama: 'Masrur Ridwan, S.H.',
+          nip: '199909292025051004',
+          golongan: 'Penata Muda (III/a)',
+          jabatan: 'Kepala KUA Seberuang',
+          unit: 'KUA Seberuang'
+        },
+        {
+          nama: 'Sahrul Hairi',
+          nip: '-',
+          golongan: '-',
+          jabatan: 'Penyuluh Agama Islam',
+          unit: 'KUA Seberuang'
+        },
+        {
+          nama: 'Zairin',
+          nip: '-',
+          golongan: '-',
+          jabatan: 'Staf Administrasi / Pengadministrasi',
+          unit: 'KUA Seberuang'
+        }
       ]
     };
 
-    // State Aplikasi
     let masterData = JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA));
+    let currentTemplate = 'pengantar';
+    let currentPaper = 'f4';
+    let rekapPaper = 'f4';
+    let lckbPaper = 'f4';
+    let previewZoom = 1.0;
+    let rekapZoom = 1.0;
+    let lckbZoom = 1.0;
+    let formData = {};
     let archiveList = [];
     let suratMasukList = [];
     let bukuTamuList = [];
@@ -1462,25 +1451,25 @@
     let lckbArchiveList = [];
     let lckbItems = [];
     let pendingSuratMasukPdf = null;
-    let currentTemplate = 'pengantar';
-    let currentPaper = 'f4';
-    let previewZoom = 1.0;
-    let rekapPaper = 'f4';
-    let rekapZoom = 1.0;
-    let lckbPaper = 'f4';
-    let lckbZoom = 1.0;
-    let formData = {};
     let activePengantarPreset = '';
     let autoInputCloudTimer = null;
 
     function loadFromStorage() {
+      masterData = JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA));
       try {
         const rawMaster = localStorage.getItem(STORAGE_KEYS.MASTER);
         if (rawMaster) {
           const parsedMaster = JSON.parse(rawMaster);
+          const storedUrl = (parsedMaster.gdriveWebhookUrl || '').trim();
+          const legacyUrl = 'https://script.google.com/macros/s/AKfycbwurTgZBOE56wltx_hgo3355VdA-697Is0o_yGXhcCKhpbc4ogcU6mhwtXhBMeilD01/exec';
+          const resolvedWebhookUrl = (isValidAppsScriptExecUrl(storedUrl) && storedUrl !== legacyUrl)
+            ? storedUrl
+            : DEFAULT_GDRIVE_WEBHOOK_URL;
           masterData = {
             ...DEFAULT_MASTER_DATA,
             ...parsedMaster,
+            gdriveFolderId: '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld',
+            gdriveWebhookUrl: resolvedWebhookUrl,
             nextUrutByYear: {
               ...(DEFAULT_MASTER_DATA.nextUrutByYear || {}),
               ...(parsedMaster.nextUrutByYear || {})
@@ -1994,8 +1983,26 @@
         }
       });
 
+      // Otomatis kirim & sinkronkan data terbaru saat tab ditutup/berpindah atau secara berkala setiap 45 detik
+      window.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          pushToGoogleDrive(true);
+        }
+      });
+      window.addEventListener('beforeunload', () => {
+        pushToGoogleDrive(true);
+      });
+      setInterval(() => {
+        pushToGoogleDrive(true);
+      }, 45000);
+
       ensureYearNumberReset(yyyy);
       buildNomorSurat();
+
+      const activeWebhook = getActiveWebhookUrl();
+      if (isValidAppsScriptExecUrl(activeWebhook)) {
+        await pullFromGoogleDrive(true);
+      }
       showToast(`Nomor surat disusun ulang untuk tahun ${yyyy} (No. ${masterData.nextUrut}).`, 'info');
     });
 
@@ -2559,7 +2566,7 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5 mt-2">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5 mt-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-amber-950">Opsi 1: Dapat dilaksanakan dengan melengkapi syarat</span>
               <button type="button" onclick="addN7Row('syaratKurangList')" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 shadow-2xs">
@@ -2585,11 +2592,9 @@
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-mono font-bold text-amber-900 w-5 text-right shrink-0">${idx + 1}.</span>
                   <input type="text" value="${escapeAttr(item)}" placeholder="Isi syarat kekurangan baris ke-${idx + 1}..." oninput="updateN7Row('syaratKurangList', ${idx}, this.value)" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                  ${formData.syaratKurangList.length > 1 ? `
-                    <button type="button" onclick="removeN7Row('syaratKurangList', ${idx})" class="px-2 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs shrink-0" title="Hapus Baris">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  ` : ''}
+                  ${formData.syaratKurangList.length > 1
+                    ? `<button type="button" onclick="removeN7Row('syaratKurangList', ${idx})" class="px-2 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs shrink-0" title="Hapus Baris"><i class="fa-solid fa-trash"></i></button>`
+                    : ''}
                 </div>
               `).join('')}
             </div>
@@ -2612,7 +2617,7 @@
                 <option value="masa_iddah">Calon pengantin wanita masih dalam masa iddah</option>
                 <option value="beda_agama">Perbedaan agama antara calon pengantin pria dan calon pengantin wanita</option>
                 <option value="izin_poligami">Belum melampirkan Penetapan Izin Poligami dari Pengadilan Agama</option>
-                <option value="wali_tidak_sah">Wali nikah yang diajukan tidak memenuhi syarat rukun nikah / bukan wali yang berhak</option>
+                <option value="wali_tidak_sah">Wali nikah yang hadir tidak memenuhi syarat rukun nikah / bukan wali yang berhak</option>
                 <option value="berkas_tidak_lengkap">Berkas persyaratan pendaftaran nikah tidak lengkap dan tidak sah hingga batas waktu</option>
               </select>
             </div>
@@ -2621,11 +2626,9 @@
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-mono font-bold text-red-900 w-5 text-right shrink-0">${idx + 1}.</span>
                   <input type="text" value="${escapeAttr(item)}" placeholder="Isi alasan penolakan baris ke-${idx + 1}..." oninput="updateN7Row('alasanTolakList', ${idx}, this.value)" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                  ${formData.alasanTolakList.length > 1 ? `
-                    <button type="button" onclick="removeN7Row('alasanTolakList', ${idx})" class="px-2 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs shrink-0" title="Hapus Baris">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  ` : ''}
+                  ${formData.alasanTolakList.length > 1
+                    ? `<button type="button" onclick="removeN7Row('alasanTolakList', ${idx})" class="px-2 py-1.5 rounded-lg bg-white hover:bg-red-50 text-red-600 border border-slate-200 text-xs shrink-0" title="Hapus Baris"><i class="fa-solid fa-trash"></i></button>`
+                    : ''}
                 </div>
               `).join('')}
             </div>
@@ -4237,6 +4240,27 @@
         }
       });
 
+      // Cegah blok tanda tangan atau baris tabel terpotong di batas halaman PDF (pindahkan utuh ke halaman berikutnya jika melebihi batas halaman)
+      const keepTogetherBlocks = clone.querySelectorAll('.keep-together-block, tr');
+      keepTogetherBlocks.forEach(block => {
+        const rectTop = block.offsetTop;
+        const rectHeight = block.offsetHeight;
+        if (rectHeight > 0 && rectHeight < exactMinHeightPx * 0.6) {
+          const pageIndexStart = Math.floor(rectTop / exactMinHeightPx);
+          const pageIndexEnd = Math.floor((rectTop + rectHeight - 2) / exactMinHeightPx);
+          if (pageIndexEnd > pageIndexStart) {
+            const spacerNeeded = (pageIndexEnd * exactMinHeightPx) - rectTop + 28;
+            if (block.tagName === 'TR') {
+              const spacerTr = document.createElement('tr');
+              spacerTr.innerHTML = `<td colspan="10" style="height:${spacerNeeded}px; border:none !important; background:transparent !important; padding:0;"></td>`;
+              block.parentNode.insertBefore(spacerTr, block);
+            } else {
+              block.style.marginTop = `${(parseFloat(block.style.marginTop) || 0) + spacerNeeded}px`;
+            }
+          }
+        }
+      });
+
       renderOverlay.appendChild(clone);
       document.body.appendChild(renderOverlay);
       document.body.appendChild(backdrop);
@@ -4250,9 +4274,21 @@
         window.scrollTo(0, 0);
         await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 120)));
 
-        const actualHeightPx = Math.max(clone.scrollHeight, clone.offsetHeight, exactMinHeightPx);
-        const isSinglePage = actualHeightPx <= exactMinHeightPx + 35;
-        const finalCanvasHeightPx = isSinglePage ? exactMinHeightPx : actualHeightPx;
+        // Ukur tinggi konten nyata sampai akhir elemen terakhir agar tidak memicu halaman kosong kedua
+        let contentBottomPx = 0;
+        const innerChildren = clone.children;
+        for (let i = 0; i < innerChildren.length; i++) {
+          const ch = innerChildren[i];
+          if (ch.tagName === 'STYLE') continue;
+          const bottom = ch.offsetTop + ch.offsetHeight;
+          if (bottom > contentBottomPx) contentBottomPx = bottom;
+        }
+        const padBottomPx = parseFloat(window.getComputedStyle(clone).paddingBottom) || Math.round(20 * pxPerMm);
+        const measuredContentHeightPx = contentBottomPx > 0 ? (contentBottomPx + padBottomPx) : clone.scrollHeight;
+
+        const isSinglePage = measuredContentHeightPx <= exactMinHeightPx + 12;
+        const finalCanvasHeightPx = isSinglePage ? exactMinHeightPx : measuredContentHeightPx;
+        clone.style.minHeight = `${finalCanvasHeightPx}px`;
         clone.style.height = `${finalCanvasHeightPx}px`;
 
         // Gunakan skala 3x (~300 DPI) dan format PNG lossless agar teks tajam tanpa artefak kompresi saat diunggah ke Srikandi
@@ -4308,18 +4344,14 @@
         });
 
         const renderedHeightMm = (canvas.height * widthMm) / canvas.width;
-        if (isSinglePage || renderedHeightMm <= heightMm + 2) {
-          pdf.addImage(imgData, 'PNG', 0, 0, widthMm, heightMm, undefined, 'FAST');
+        if (isSinglePage || renderedHeightMm <= heightMm + 3) {
+          pdf.addImage(imgData, 'PNG', 0, 0, widthMm, Math.min(renderedHeightMm, heightMm), undefined, 'FAST');
         } else {
-          let heightLeft = renderedHeightMm;
-          let position = 0;
-          pdf.addImage(imgData, 'PNG', 0, position, widthMm, renderedHeightMm, undefined, 'FAST');
-          heightLeft -= heightMm;
-          while (heightLeft > 2) {
-            position -= heightMm;
-            pdf.addPage([widthMm, heightMm], 'portrait');
+          const totalPages = Math.ceil((renderedHeightMm - 3) / heightMm);
+          for (let pageIdx = 0; pageIdx < totalPages; pageIdx++) {
+            if (pageIdx > 0) pdf.addPage([widthMm, heightMm], 'portrait');
+            const position = -(pageIdx * heightMm);
             pdf.addImage(imgData, 'PNG', 0, position, widthMm, renderedHeightMm, undefined, 'FAST');
-            heightLeft -= heightMm;
           }
         }
 
@@ -4355,9 +4387,49 @@
       }
     }
 
-    function printCanvasElement(canvasId, paperType, docTitle) {
+    async function printCanvasElement(canvasId, paperType, docTitle) {
       const targetEl = document.getElementById(canvasId);
       if (!targetEl) return;
+
+      try {
+        // Bangun dokumen PDF presisi 1:1 (ukuran kertas, margin, 10pt/11pt, blok tanda tangan utuh) lalu buka dialog cetak langsung
+        const pdfBytes = await renderElementToExactPdf(targetEl, paperType, `${docTitle || 'Dokumen'}.pdf`, true);
+        if (pdfBytes) {
+          const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+          const blobUrl = URL.createObjectURL(blob);
+
+          const oldFrame = document.getElementById('exact-print-iframe');
+          if (oldFrame) oldFrame.remove();
+
+          const printFrame = document.createElement('iframe');
+          printFrame.id = 'exact-print-iframe';
+          printFrame.style.position = 'fixed';
+          printFrame.style.right = '0';
+          printFrame.style.bottom = '0';
+          printFrame.style.width = '0';
+          printFrame.style.height = '0';
+          printFrame.style.border = '0';
+          printFrame.src = blobUrl;
+
+          printFrame.onload = function () {
+            setTimeout(() => {
+              try {
+                printFrame.contentWindow.focus();
+                printFrame.contentWindow.print();
+              } catch (e) {
+                window.open(blobUrl, '_blank');
+              }
+            }, 250);
+          };
+
+          document.body.appendChild(printFrame);
+          return;
+        }
+      } catch (err) {
+        console.warn('Exact PDF print fallback to HTML print window:', err);
+      }
+
+      // Fallback jendela cetak HTML standar dengan aturan ukuran kertas & tipografi LCKB yang identik
       const clone = targetEl.cloneNode(true);
       clone.style.transform = 'none';
       clone.style.margin = '0';
@@ -4376,19 +4448,32 @@
           <title>${escapeHtml(docTitle || 'Cetak Dokumen - KUA Seberuang')}</title>
           <style>
             @page { size: ${pageSize}; margin: 0; }
-            body { margin: 0; padding: 0; background: #fff; color: #000; }
-            .paper-f4 { width: 215mm; min-height: 330mm; padding: 15mm 20mm 20mm 20mm; box-sizing: border-box; }
-            .paper-a4 { width: 210mm; min-height: 297mm; padding: 15mm 20mm 20mm 20mm; box-sizing: border-box; }
+            * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+            .paper-f4 { width: 215mm; min-height: 330mm; padding: 15mm 20mm 20mm 20mm; margin: 0 auto; }
+            .paper-a4 { width: 210mm; min-height: 297mm; padding: 15mm 20mm 20mm 20mm; margin: 0 auto; }
             .kop-surat-block, .kop-surat-block * { font-family: Arial, Helvetica, sans-serif !important; }
             .naskah-arial, .naskah-arial * { font-family: Arial, Helvetica, sans-serif !important; font-size: 11pt; }
             .naskah-bookman, .naskah-bookman * { font-family: "Bookman Old Style", Georgia, serif !important; font-size: 11pt; }
             .kop-border { border-bottom: 3px solid #000; position: relative; padding-bottom: 6px; margin-bottom: 14px; }
             .kop-border::after { content: ""; display: block; border-bottom: 1px solid #000; position: absolute; left: 0; right: 0; bottom: -5px; }
             .surat-table { width: 100%; border-collapse: collapse; }
-            .surat-table th, .surat-table td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; font-size: 11pt; }
-            .surat-table th { text-align: center; font-weight: bold; }
+            .surat-table th, .surat-table td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; font-size: 11pt; line-height: 1.35; }
+            .surat-table th { text-align: center; font-weight: bold; background-color: #f8fafc !important; }
             .biodata-table { width: 100%; border-collapse: collapse; }
-            .biodata-table td { padding: 2px 4px; vertical-align: top; font-size: 11pt; }
+            .biodata-table td { padding: 2px 4px; vertical-align: top; font-size: 11pt; line-height: 1.35; }
+            .lckb-doc-body, .lckb-doc-body *, .lckb-doc-body .surat-table th, .lckb-doc-body .surat-table td, .lckb-doc-body .biodata-table td {
+              font-family: Arial, Helvetica, sans-serif !important;
+              font-size: 10pt !important;
+              line-height: 1.35 !important;
+            }
+            .lckb-doc-body .lckb-title, .lckb-doc-body .lckb-title * {
+              font-size: 11pt !important;
+            }
+            .lckb-doc-body .keep-together-block, .lckb-doc-body tr {
+              break-inside: avoid;
+              page-break-inside: avoid;
+            }
           </style>
         </head>
         <body>${content}</body>
@@ -5849,14 +5934,22 @@
 
       canvas.innerHTML = `
         ${useKop ? getKopSuratHTML() : ''}
-        <div class="naskah-arial" style="line-height:1.38;">
-          <div style="text-align:center; font-weight:bold; font-size:12pt; margin-top:${useKop ? '6px' : '0'}; margin-bottom:14px;">
+        <div class="naskah-arial lckb-doc-body" style="line-height:1.35; font-size:10pt;">
+          <style>
+            .lckb-doc-body, .lckb-doc-body * { font-size: 10pt !important; }
+            .lckb-doc-body .lckb-title { font-size: 11pt !important; }
+            @media print {
+              .lckb-doc-body .keep-together-block { break-inside: avoid; page-break-inside: avoid; }
+              .lckb-doc-body tr { break-inside: avoid; page-break-inside: avoid; }
+            }
+          </style>
+          <div class="lckb-title" style="text-align:center; font-weight:bold; font-size:11pt; margin-top:${useKop ? '6px' : '0'}; margin-bottom:12px;">
             <div>LAPORAN CAPAIAN KINERJA BULANAN</div>
             <div>BULAN ${escapeHtml(bulan)} ${escapeHtml(tahun)}</div>
           </div>
 
-          <table class="biodata-table" style="margin-bottom:12px;">
-            <tr><td style="width:120px;">Nama</td><td style="width:14px;">:</td><td><strong>${escapeHtml(nama)}</strong></td></tr>
+          <table class="biodata-table" style="margin-bottom:10px;">
+            <tr><td style="width:115px;">Nama</td><td style="width:14px;">:</td><td><strong>${escapeHtml(nama)}</strong></td></tr>
             ${nip && nip !== '-' ? `<tr><td>NIP</td><td>:</td><td>${escapeHtml(nip)}</td></tr>` : ''}
             <tr><td>Jabatan</td><td>:</td><td>${escapeHtml(jabatan)}</td></tr>
             <tr><td>Unit Kerja</td><td>:</td><td>${escapeHtml(unit)}</td></tr>
@@ -5865,21 +5958,15 @@
           <table class="surat-table">
             <thead>
               <tr>
-                <th style="width:38px;">No</th>
+                <th style="width:36px;">No</th>
                 <th>Uraian Tugas/ Kegiatan</th>
-                <th style="width:68px;">Volume</th>
-                <th style="width:185px;">Bukti Dokumen</th>
-              </tr>
-              <tr>
-                <th style="padding:2px 4px; font-size:10pt;">1</th>
-                <th style="padding:2px 4px; font-size:10pt;">2</th>
-                <th style="padding:2px 4px; font-size:10pt;">3</th>
-                <th style="padding:2px 4px; font-size:10pt;">4</th>
+                <th style="width:64px;">Volume</th>
+                <th style="width:180px;">Bukti Dokumen</th>
               </tr>
             </thead>
             <tbody>
               ${lckbItems.length === 0
-                ? `<tr><td colspan="4" style="text-align:center; padding:14px;">Belum ada uraian kegiatan.</td></tr>`
+                ? `<tr><td colspan="4" style="text-align:center; padding:12px;">Belum ada uraian kegiatan.</td></tr>`
                 : lckbItems.map((it, i) => `
                   <tr>
                     <td style="text-align:center;">${i + 1}</td>
@@ -5891,24 +5978,26 @@
             </tbody>
           </table>
 
-          <table style="width:100%; border-collapse:collapse; margin-top:24px;">
-            <tr>
-              <td style="width:52%; vertical-align:top; text-align:left; padding-left:36px; font-size:11pt; line-height:1.35;">
-                <div>Mengetahui,</div>
-                <div>Pejabat Penilai/Atasan Langsung</div>
-                <div style="height:82px;"></div>
-                <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(penilaiNama)}</div>
-                <div>NIP. ${escapeHtml(penilaiNip)}</div>
-              </td>
-              <td style="width:48%; vertical-align:top; text-align:left; font-size:11pt; line-height:1.35;">
-                <div>${escapeHtml(masterData.tempat)}, ${escapeHtml(tanggalIndo)}</div>
-                <div>Pegawai yang Dinilai</div>
-                <div style="height:82px;"></div>
-                <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(nama)}</div>
-                ${nipPegawaiLine}
-              </td>
-            </tr>
-          </table>
+          <div class="keep-together-block" style="break-inside:avoid; page-break-inside:avoid; margin-top:20px;">
+            <table style="width:100%; border-collapse:collapse;">
+              <tr>
+                <td style="width:54%; vertical-align:top; text-align:left; padding-left:68px; line-height:1.35;">
+                  <div>Mengetahui,</div>
+                  <div>Pejabat Penilai/Atasan Langsung</div>
+                  <div style="height:72px;"></div>
+                  <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(penilaiNama)}</div>
+                  <div>NIP. ${escapeHtml(penilaiNip)}</div>
+                </td>
+                <td style="width:46%; vertical-align:top; text-align:left; line-height:1.35;">
+                  <div>${escapeHtml(masterData.tempat)}, ${escapeHtml(tanggalIndo)}</div>
+                  <div>Pegawai yang Dinilai</div>
+                  <div style="height:72px;"></div>
+                  <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(nama)}</div>
+                  ${nipPegawaiLine}
+                </td>
+              </tr>
+            </table>
+          </div>
         </div>
       `;
       requestAnimationFrame(applyLckbZoom);
@@ -6090,10 +6179,9 @@
     function getActiveWebhookUrl() {
       const popupInput = document.getElementById('popup-gdrive-webhook')?.value;
       const settingsInput = document.getElementById('set-gdrive-webhook')?.value;
-      const chosen = normalizeAppsScriptUrl(popupInput || settingsInput || masterData.gdriveWebhookUrl || DEFAULT_GDRIVE_WEBHOOK_URL);
-      if (chosen) {
-        masterData.gdriveWebhookUrl = chosen;
-      }
+      const rawCandidate = normalizeAppsScriptUrl(popupInput || settingsInput || masterData.gdriveWebhookUrl || '');
+      const chosen = isValidAppsScriptExecUrl(rawCandidate) ? rawCandidate : DEFAULT_GDRIVE_WEBHOOK_URL;
+      masterData.gdriveWebhookUrl = chosen;
       return chosen;
     }
 
@@ -6114,9 +6202,10 @@
 
     function updateGDriveStatusBadge() {
       const url = getActiveWebhookUrl();
+      const isConfigured = isValidAppsScriptExecUrl(url);
       const badge = document.getElementById('gdrive-status-badge');
       const popupStatus = document.getElementById('popup-gdrive-status');
-      if (url) {
+      if (isConfigured) {
         if (badge) {
           badge.className = 'text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
           badge.innerHTML = '<i class="fa-brands fa-google-drive mr-1 text-emerald-600"></i> Terhubung ke Google Drive';
@@ -6128,11 +6217,11 @@
       } else {
         if (badge) {
           badge.className = 'text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200';
-          badge.innerHTML = '<i class="fa-solid fa-hard-drive mr-1"></i> Penyimpanan Lokal Aktif';
+          badge.innerHTML = '<i class="fa-solid fa-hard-drive mr-1"></i> Penyimpanan Lokal Aktif (Isi URL Web App)';
         }
         if (popupStatus) {
           popupStatus.className = 'text-xs font-bold text-amber-700';
-          popupStatus.textContent = 'URL Belum Diisi';
+          popupStatus.textContent = url ? 'URL Belum Di-deploy / Placeholder' : 'URL Belum Diisi';
         }
       }
     }
@@ -6165,12 +6254,54 @@
       await pushToGoogleDrive(false);
     }
 
+    function submitViaHiddenFormFallback(url, payloadString) {
+      return new Promise((resolve) => {
+        try {
+          const frameName = 'sisurat_gdrive_post_frame';
+          let iframe = document.getElementById(frameName);
+          if (!iframe) {
+            iframe = document.createElement('iframe');
+            iframe.id = frameName;
+            iframe.name = frameName;
+            iframe.style.display = 'none';
+            document.body.appendChild(iframe);
+          }
+
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = url;
+          form.target = frameName;
+          form.style.display = 'none';
+
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = 'payload';
+          input.value = payloadString;
+          form.appendChild(input);
+
+          document.body.appendChild(form);
+          form.submit();
+          setTimeout(() => {
+            if (form.parentNode) form.parentNode.removeChild(form);
+            resolve(true);
+          }, 800);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
     async function pushToGoogleDrive(silent = false) {
       const url = getActiveWebhookUrl();
-      if (!url) {
-        if (!silent) showToast('URL Google Apps Script belum diatur.', 'error');
+      if (!isValidAppsScriptExecUrl(url)) {
+        if (!silent) showToast('Harap masukkan URL Google Apps Script Web App (/exec) yang valid terlebih dahulu.', 'error');
         return;
       }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        if (!silent) showToast('Perangkat sedang offline. Data tetap tersimpan aman di browser.', 'info');
+        return;
+      }
+
       const drafts = captureLiveDraftSnapshot();
       const payload = {
         action: 'save',
@@ -6184,52 +6315,116 @@
         lckbArchiveList,
         liveDrafts: drafts
       };
+      const serializedPayload = JSON.stringify(payload);
 
       try {
         await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
+          credentials: 'omit',
+          cache: 'no-store',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: serializedPayload
         });
         updateGDriveStatusBadge();
         if (!silent) {
           showToast('Data berhasil dikirim & disimpan ke Google Drive KUA Seberuang!', 'success');
         }
       } catch (err) {
-        console.error('Push Drive Error:', err);
-        if (!silent) {
-          showToast('Gagal mengirim data ke Google Drive. Periksa koneksi internet Anda.', 'error');
+        // Fallback jika fetch POST diblokir oleh kebijakan sandbox/blob iframe
+        const fallbackOk = await submitViaHiddenFormFallback(url, serializedPayload);
+        if (fallbackOk) {
+          updateGDriveStatusBadge();
+          if (!silent) {
+            showToast('Data berhasil dikirim ke Google Drive melalui jalur cadangan!', 'success');
+          }
+        } else if (!silent) {
+          showToast('Gagal mengirim data ke Google Drive. Data tetap aman tersimpan di penyimpanan lokal.', 'info');
         }
       }
     }
 
     async function pullFromGoogleDrive(silent = false) {
       const url = getActiveWebhookUrl();
-      if (!url) {
-        if (!silent) showToast('URL Google Apps Script belum diisi.', 'error');
+      if (!isValidAppsScriptExecUrl(url)) {
+        if (!silent) showToast('URL Google Apps Script masih placeholder atau belum valid. Tempelkan URL Web App (/exec) Anda terlebih dahulu.', 'info');
         return;
       }
 
-      try {
-        if (!silent) showToast('Menarik data terbaru dari Google Drive...', 'info');
-        const fetchUrl = `${url}${url.includes('?') ? '&' : '?'}action=load&t=${Date.now()}`;
-        const res = await fetch(fetchUrl, { method: 'GET', redirect: 'follow' });
-        const json = await res.json();
+      const renderDriveFolderFileList = (filesArr) => {
+        const box = document.getElementById('popup-drive-files-box');
+        const listEl = document.getElementById('popup-drive-files-list');
+        const countEl = document.getElementById('popup-drive-files-count');
+        if (!box || !listEl || !countEl || !Array.isArray(filesArr)) return;
 
-        if (json && json.status === 'ok' && json.data) {
-          const remote = json.data;
-          if (remote.masterData) {
-            masterData = {
-              ...DEFAULT_MASTER_DATA,
-              ...remote.masterData,
-              nextUrutByYear: remote.masterData.nextUrutByYear || { '2026': remote.masterData.nextUrut || '067' },
-              gdriveWebhookUrl: url
-            };
+        box.classList.remove('hidden');
+        countEl.textContent = `${filesArr.length} File`;
+        if (filesArr.length === 0) {
+          listEl.innerHTML = '<div class="py-2 text-slate-400 italic">Folder Google Drive saat ini masih kosong.</div>';
+          return;
+        }
+        listEl.innerHTML = filesArr.map(f => `
+          <div class="py-1.5 flex items-center justify-between gap-2">
+            <span class="truncate font-medium"><i class="fa-regular fa-file-lines text-slate-400 mr-1.5"></i>${escapeHtml(f.name || 'Tanpa Nama')}</span>
+            <a href="${escapeAttr(f.url || '#')}" target="_blank" rel="noopener" class="text-[10px] font-semibold text-blue-600 hover:underline shrink-0">Buka</a>
+          </div>
+        `).join('');
+      };
+
+      const applyRemotePayload = (json) => {
+        if (!json) return { hasData: false, hasFiles: false };
+
+        if (Array.isArray(json.folderFiles)) {
+          renderDriveFolderFileList(json.folderFiles);
+        }
+
+        // Dukung berbagai bentuk struktur JSON dari Google Drive (database utama maupun file Backup_SISURAT_*.json)
+        let remote = null;
+        if (json.data && typeof json.data === 'object') {
+          remote = json.data;
+        } else if (json.masterData || json.archiveList || json.suratMasukList || json.bukuTamuList || json.lckbArchiveList) {
+          remote = json;
+        }
+
+        const hasLogo = !!(json.logoFromDrive && typeof json.logoFromDrive === 'string');
+        const hasFiles = Array.isArray(json.folderFiles);
+
+        if (!remote && !hasLogo) {
+          return { hasData: false, hasFiles, fileCount: hasFiles ? json.folderFiles.length : 0 };
+        }
+
+        if (remote && remote.masterData) {
+          const prevKop = {
+            kementerian: masterData.kementerian,
+            kabupaten: masterData.kabupaten,
+            namaKua: masterData.namaKua,
+            kodeKua: masterData.kodeKua,
+            alamat: masterData.alamat,
+            email: masterData.email,
+            tempat: masterData.tempat
+          };
+          const mergedMaster = {
+            ...DEFAULT_MASTER_DATA,
+            ...remote.masterData,
+            nextUrutByYear: remote.masterData.nextUrutByYear || { '2026': remote.masterData.nextUrut || '067' },
+            gdriveFolderId: '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld',
+            gdriveWebhookUrl: url
+          };
+          if (!mergedMaster.namaKua || !mergedMaster.kementerian) {
+            mergedMaster.kementerian = prevKop.kementerian;
+            mergedMaster.kabupaten = prevKop.kabupaten;
+            mergedMaster.namaKua = prevKop.namaKua;
+            mergedMaster.kodeKua = prevKop.kodeKua;
+            mergedMaster.alamat = prevKop.alamat;
+            mergedMaster.email = prevKop.email;
+            mergedMaster.tempat = prevKop.tempat;
           }
-          if (json.logoFromDrive && !masterData.customLogoBase64) {
-            masterData.customLogoBase64 = json.logoFromDrive;
-          }
+          masterData = mergedMaster;
+        }
+        if (hasLogo && !masterData.customLogoBase64) {
+          masterData.customLogoBase64 = json.logoFromDrive;
+        }
+        if (remote) {
           if (Array.isArray(remote.archiveList)) archiveList = remote.archiveList;
           if (Array.isArray(remote.suratMasukList)) suratMasukList = remote.suratMasukList;
           if (Array.isArray(remote.bukuTamuList)) bukuTamuList = remote.bukuTamuList;
@@ -6237,80 +6432,204 @@
             lckbSavedProfiles = remote.lckbSavedProfiles;
           }
           if (Array.isArray(remote.lckbArchiveList)) lckbArchiveList = remote.lckbArchiveList;
+        }
 
-          const currentYr = parseDateDDMMYYYY(document.getElementById('surat-tanggal')?.value).getFullYear();
-          ensureYearNumberReset(currentYr);
+        const currentYr = parseDateDDMMYYYY(document.getElementById('surat-tanggal')?.value).getFullYear();
+        ensureYearNumberReset(currentYr);
 
-          saveStorage(false);
-          populateMasterSettingsUI();
-          populateLckbPegawaiDropdown();
-          buildNomorSurat();
-          renderArchiveTable();
-          renderSuratMasukTable();
-          renderBukuTamuTable();
-          renderRekapPreview();
-          renderLckbPreview();
-          renderLckbArchiveList();
+        saveStorage(false);
+        populateMasterSettingsUI();
+        populateLckbPegawaiDropdown();
+        buildNomorSurat();
+        renderArchiveTable();
+        renderSuratMasukTable();
+        renderBukuTamuTable();
+        renderRekapPreview();
+        renderLckbPreview();
+        renderLckbArchiveList();
 
-          const popKeluar = document.getElementById('popup-count-keluar');
-          const popMasuk = document.getElementById('popup-count-masuk');
-          const popTamu = document.getElementById('popup-count-tamu');
-          if (popKeluar) popKeluar.textContent = archiveList.length;
-          if (popMasuk) popMasuk.textContent = suratMasukList.length;
-          if (popTamu) popTamu.textContent = bukuTamuList.length;
+        const popKeluar = document.getElementById('popup-count-keluar');
+        const popMasuk = document.getElementById('popup-count-masuk');
+        const popTamu = document.getElementById('popup-count-tamu');
+        if (popKeluar) popKeluar.textContent = archiveList.length;
+        if (popMasuk) popMasuk.textContent = suratMasukList.length;
+        if (popTamu) popTamu.textContent = bukuTamuList.length;
+        return { hasData: true, hasFiles, fileCount: hasFiles ? json.folderFiles.length : 0 };
+      };
 
+      const loadViaJsonp = () => new Promise((resolve) => {
+        const cbName = `sisuratDriveCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        let settled = false;
+        const scriptEl = document.createElement('script');
+
+        const cleanup = () => {
+          if (scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            cleanup();
+            resolve(null);
+          }
+        }, 9000);
+
+        window[cbName] = (payload) => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(payload || null);
+          }
+        };
+
+        scriptEl.src = `${url}${url.includes('?') ? '&' : '?'}action=load&folderId=${encodeURIComponent(masterData.gdriveFolderId || '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld')}&callback=${cbName}&t=${Date.now()}`;
+        scriptEl.onerror = () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(null);
+          }
+        };
+        document.body.appendChild(scriptEl);
+      });
+
+      try {
+        if (!silent) showToast('Menarik & memindai isi folder Google Drive...', 'info');
+        const fetchUrl = `${url}${url.includes('?') ? '&' : '?'}action=load&folderId=${encodeURIComponent(masterData.gdriveFolderId || '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld')}&t=${Date.now()}`;
+        let json = null;
+
+        // Utamakan JSONP terlebih dahulu karena Google Apps Script selalu redirect 302 yang sering diblokir CORS di iframe
+        json = await loadViaJsonp();
+
+        if (!json) {
+          try {
+            const res = await fetch(fetchUrl, { method: 'GET', redirect: 'follow' });
+            const rawText = await res.text();
+            try {
+              json = JSON.parse(rawText);
+            } catch (_) {
+              const match = rawText.match(/^[^(]+\(([\s\S]*)\);?\s*$/);
+              if (match && match[1]) {
+                json = JSON.parse(match[1]);
+              }
+            }
+          } catch (_) {
+            json = null;
+          }
+        }
+
+        const outcome = applyRemotePayload(json);
+        if (outcome.hasData) {
           if (!silent) {
-            showToast('Data berhasil ditarik dari Google Drive!', 'success');
+            showToast(`Data berhasil ditarik dari Google Drive! (${outcome.fileCount || 1} file terbaca di folder)`, 'success');
+          }
+        } else if (json && json.error) {
+          if (!silent) {
+            showToast(`Error dari Google Drive: ${json.error}`, 'error');
+          }
+        } else if (outcome.hasFiles) {
+          if (!silent) {
+            showToast(`Folder Drive terhubung (${outcome.fileCount} file ditemukan), namun belum ada file database JSON aplikasi. Klik "Kirim Data ke Cloud" atau perbarui kode Apps Script.`, 'info');
           }
         } else if (!silent) {
-          showToast('Belum ada file database di Google Drive. Silakan klik "Kirim Data ke Cloud" terlebih dahulu.', 'info');
+          showToast('Terhubung ke Web App, namun folder Drive belum terbaca. Pastikan Anda sudah mengganti kode Apps Script dengan versi terbaru & Deploy ulang (New Deployment).', 'info');
         }
       } catch (err) {
-        console.error('Pull Drive Error:', err);
         if (!silent) {
-          showToast('Gagal menarik data dari Google Drive. Pastikan akses Web App diatur ke "Siapa saja (Anyone)".', 'error');
+          showToast('Tidak dapat terhubung ke Google Drive saat ini. Pastikan URL Web App (/exec) aktif dan dapat diakses publik.', 'info');
         }
       }
     }
 
     function copyAppsScriptCode() {
       const codeLines = [
-        'const FOLDER_ID = "11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld";',
+        'const DEFAULT_FOLDER_ID = "11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld";',
         'const DB_FILENAME = "DATABASE_SISURAT_KUA_SEBERUANG.json";',
         '',
+        'function getTargetFolder_(e) {',
+        '  var fid = (e && e.parameter && e.parameter.folderId) ? String(e.parameter.folderId).trim() : DEFAULT_FOLDER_ID;',
+        '  return DriveApp.getFolderById(fid || DEFAULT_FOLDER_ID);',
+        '}',
+        '',
         'function doGet(e) {',
-        '  const folder = DriveApp.getFolderById(FOLDER_ID);',
-        '  const files = folder.getFilesByName(DB_FILENAME);',
-        '  let data = null;',
-        '  if (files.hasNext()) {',
-        '    const content = files.next().getBlob().getDataAsString("UTF-8");',
-        '    data = JSON.parse(content);',
-        '  }',
-        '  let logoFromDrive = "";',
-        '  const logoNames = ["LOGO_KUA.png", "LOGO_KUA.jpg", "LOGO_KEMENAG.png"];',
-        '  for (var i = 0; i < logoNames.length; i++) {',
-        '    var lf = folder.getFilesByName(logoNames[i]);',
-        '    if (lf.hasNext()) {',
-        '      var blob = lf.next().getBlob();',
-        '      logoFromDrive = "data:" + blob.getContentType() + ";base64," + Utilities.base64Encode(blob.getBytes());',
-        '      break;',
+        '  var output = { status: "ok", data: null, logoFromDrive: "", folderFiles: [] };',
+        '  try {',
+        '    var folder = getTargetFolder_(e);',
+        '    var allFiles = folder.getFiles();',
+        '    var latestBackupFile = null;',
+        '    var latestBackupTime = 0;',
+        '    var primaryDbFile = null;',
+        '',
+        '    while (allFiles.hasNext()) {',
+        '      var f = allFiles.next();',
+        '      if (f.isTrashed()) continue;',
+        '      var fname = f.getName();',
+        '      var mime = f.getMimeType();',
+        '      output.folderFiles.push({',
+        '        id: f.getId(),',
+        '        name: fname,',
+        '        mimeType: mime,',
+        '        updatedAt: f.getLastUpdated().toISOString(),',
+        '        url: f.getUrl()',
+        '      });',
+        '      if (fname === DB_FILENAME) {',
+        '        primaryDbFile = f;',
+        '      } else if (fname.toLowerCase().endsWith(".json") || mime === "application/json") {',
+        '        var t = f.getLastUpdated().getTime();',
+        '        if (t > latestBackupTime) {',
+        '          latestBackupTime = t;',
+        '          latestBackupFile = f;',
+        '        }',
+        '      }',
+        '      var lowerName = fname.toLowerCase();',
+        '      if (!output.logoFromDrive && (lowerName.indexOf("logo") !== -1) && mime.indexOf("image/") === 0) {',
+        '        var blob = f.getBlob();',
+        '        output.logoFromDrive = "data:" + blob.getContentType() + ";base64," + Utilities.base64Encode(blob.getBytes());',
+        '      }',
         '    }',
+        '',
+        '    var chosenDbFile = primaryDbFile || latestBackupFile;',
+        '    if (chosenDbFile) {',
+        '      var rawJson = chosenDbFile.getBlob().getDataAsString("UTF-8");',
+        '      output.data = JSON.parse(rawJson);',
+        '      output.sourceFileName = chosenDbFile.getName();',
+        '    }',
+        '  } catch (err) {',
+        '    output.status = "error";',
+        '    output.error = String(err);',
         '  }',
-        '  return ContentService.createTextOutput(JSON.stringify({ status: "ok", data: data, logoFromDrive: logoFromDrive }))',
+        '',
+        '  var resultJson = JSON.stringify(output);',
+        '  var cb = e && e.parameter && e.parameter.callback ? String(e.parameter.callback).replace(/[^a-zA-Z0-9_$]/g, "") : "";',
+        '  if (cb) {',
+        '    return ContentService.createTextOutput(cb + "(" + resultJson + ");")',
+        '      .setMimeType(ContentService.MimeType.JAVASCRIPT);',
+        '  }',
+        '  return ContentService.createTextOutput(resultJson)',
         '    .setMimeType(ContentService.MimeType.JSON);',
         '}',
         '',
         'function doPost(e) {',
-        '  const folder = DriveApp.getFolderById(FOLDER_ID);',
-        '  const raw = e.postData.contents;',
-        '  const files = folder.getFilesByName(DB_FILENAME);',
-        '  if (files.hasNext()) {',
-        '    files.next().setContent(raw);',
-        '  } else {',
-        '    folder.createFile(DB_FILENAME, raw, MimeType.PLAIN_TEXT);',
+        '  try {',
+        '    var raw = e.postData.contents;',
+        '    var parsed = JSON.parse(raw);',
+        '    var fid = (parsed && parsed.folderId) ? String(parsed.folderId).trim() : DEFAULT_FOLDER_ID;',
+        '    var folder = DriveApp.getFolderById(fid || DEFAULT_FOLDER_ID);',
+        '    var files = folder.getFilesByName(DB_FILENAME);',
+        '    if (files.hasNext()) {',
+        '      files.next().setContent(raw);',
+        '    } else {',
+        '      folder.createFile(DB_FILENAME, raw, MimeType.PLAIN_TEXT);',
+        '    }',
+        '    return ContentService.createTextOutput(JSON.stringify({ status: "saved" }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
+        '  } catch (err) {',
+        '    return ContentService.createTextOutput(JSON.stringify({ status: "error", error: String(err) }))',
+        '      .setMimeType(ContentService.MimeType.JSON);',
         '  }',
-        '  return ContentService.createTextOutput(JSON.stringify({ status: "saved" }))',
-        '    .setMimeType(ContentService.MimeType.JSON);',
         '}'
       ];
       const scriptText = codeLines.join('\n');
@@ -6320,7 +6639,7 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('Kode Google Apps Script berhasil disalin ke clipboard!', 'success');
+      showToast('Kode Google Apps Script terbaru berhasil disalin ke clipboard!', 'success');
     }
 
     function exportBackupJson() {
