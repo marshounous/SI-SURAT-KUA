@@ -498,7 +498,22 @@
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kode Klasifikasi</label>
-              <input type="text" id="num-klasifikasi" value="OT.01.2" oninput="buildNomorSurat()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-mono" />
+              <select id="num-klasifikasi" onchange="handleKlasifikasiChange(this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-mono bg-white font-semibold">
+                <option value="PW.01">PW.01 (Pencatatan Nikah &amp; Rujuk)</option>
+                <option value="Pw.00">Pw.00 (Pelayanan &amp; Rekomendasi Nikah)</option>
+                <option value="PW.02">PW.02 (Pembinaan Keluarga Sakinah)</option>
+                <option value="OT.01.2">OT.01.2 (Laporan / Ketatalaksanaan)</option>
+                <option value="KP.00.2">KP.00.2 (Surat Tugas / Kepegawaian)</option>
+                <option value="KP.01">KP.01 (Administrasi Kepegawaian)</option>
+                <option value="BA.00">BA.00 (Bimbingan Masyarakat Islam)</option>
+                <option value="BA.01">BA.01 (Urusan Agama Islam / Muallaf)</option>
+                <option value="BA.03.2">BA.03.2 (Kemasjidan &amp; Mushalla)</option>
+                <option value="BA.04">BA.04 (Zakat &amp; Wakaf)</option>
+                <option value="HM.00">HM.00 (Kehumasan &amp; Undangan)</option>
+                <option value="Ks.02">Ks.02 (Administrasi Umum / Lainnya)</option>
+                <option value="CUSTOM">-- Ketik Kode Manual --</option>
+              </select>
+              <input type="text" id="num-klasifikasi-custom" value="" placeholder="Ketik kode klasifikasi..." oninput="buildNomorSurat()" class="hidden mt-1.5 w-full rounded-xl border border-emerald-400 px-2.5 py-1.5 text-xs font-mono bg-emerald-50/40" />
             </div>
             <div class="sm:col-span-2">
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Surat Lengkap (Otomatis)</label>
@@ -1010,10 +1025,9 @@
     <!-- ===================================================================== -->
     <!-- TAB 7: LAPORAN CAPAIAN KINERJA BULANAN (LCKB)                         -->
     <!-- ===================================================================== -->
-    <section id="view-lckb" 
-      class="no-print hidden grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+    <section id="view-lckb" class="no-print hidden grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
       <!-- Kolom Kiri: Form Pengisian LCKB -->
-      <div class="no-print xl:col-span-5 flex flex-col gap-5">
+      <div class="xl:col-span-5 flex flex-col gap-5">
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 pb-3">
             <div>
@@ -1024,7 +1038,7 @@
               <i class="fa-solid fa-rotate-left"></i> Contoh
             </button>
           </div>
-          
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Bulan Laporan</label>
@@ -1106,10 +1120,30 @@
             </div>
             <div id="lckb-items-container" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
               <!-- Diisi JS -->
-            </div>          
+            </div>
+          </div>
+
+          <!-- Arsip LCKB Tersimpan per Pegawai -->
+          <div class="pt-3 border-t border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800">
+                <i class="fa-solid fa-folder-tree text-emerald-700 mr-1"></i>Arsip LCKB Tersimpan (<span id="lckb-archive-count">0</span>)
+              </span>
+              <select id="filter-lckb-person" onchange="renderLckbArchiveList()" class="rounded-lg border border-slate-300 px-2 py-1 text-[11px] bg-white font-semibold text-slate-700">
+                <option value="ALL">Semua Pegawai</option>
+              </select>
+            </div>
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
+              <input type="text" id="search-lckb-archive" oninput="renderLckbArchiveList()" placeholder="Cari nama pegawai, bulan, atau tahun..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" />
+            </div>
+            <div id="lckb-archive-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+              <!-- Diisi JS -->
+            </div>
           </div>
         </div>
       </div>
+
       <!-- Kolom Kanan: Live Preview & Unduh PDF LCKB -->
       <div class="xl:col-span-7 flex flex-col gap-4">
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-[68px] z-30">
@@ -1403,7 +1437,7 @@
       kabupaten: 'KANTOR KEMENTERIAN AGAMA KABUPATEN KAPUAS HULU',
       namaKua: 'KANTOR URUSAN AGAMA KECAMATAN SEBERUANG',
       kodeKua: 'Kua.14.12.16',
-      alamat: 'Jalan Tanjung Pura, Sejiram, Kec. Seberuang, Kabupaten Kapuas Hulu, Kalimantan Barat 78772',
+      alamat: 'Jl. Lintas Selatan Dusun Tanjung Raya Desa Pala Kota Kec. Seberuang 78754',
       email: 'kuaseberuang@gmail.com',
       tempat: 'Seberuang',
       kepalaNama: 'Masrur Ridwan, S.H.',
@@ -1418,28 +1452,21 @@
           nama: 'Masrur Ridwan, S.H.',
           nip: '199909292025051004',
           golongan: 'Penata Muda (III/a)',
-          jabatan: 'Penghulu Ahli Pertama',
-          unit: 'KUA Seberuang'
-        },
-        {
-          nama: 'Saripudin, S.Kom.I',
-          nip: '199009132025211012',
-          golongan: 'IX',
-          jabatan: 'Penyuluh Agama Ahli Pertama – Penyuluh Agama Islam',
-          unit: 'KUA Seberuang'
-        },
-        {
-          nama: 'Zairin',
-          nip: '197007082025211008',
-          golongan: 'V',
-          jabatan: 'Pengadministrasi Perkantoran',
+          jabatan: 'Kepala KUA Seberuang',
           unit: 'KUA Seberuang'
         },
         {
           nama: 'Sahrul Hairi',
-          nip: '197104292025211010',
-          golongan: 'V',
-          jabatan: 'Pengadministrasi Perkantoran',
+          nip: '-',
+          golongan: '-',
+          jabatan: 'Penyuluh Agama Islam',
+          unit: 'KUA Seberuang'
+        },
+        {
+          nama: 'Zairin',
+          nip: '-',
+          golongan: '-',
+          jabatan: 'Staf Administrasi / Pengadministrasi',
           unit: 'KUA Seberuang'
         }
       ]
@@ -1463,6 +1490,20 @@
     let pendingSuratMasukPdf = null;
     let activePengantarPreset = '';
     let autoInputCloudTimer = null;
+    let isInitialCloudSyncDone = false;
+
+    function mergeByIdKeepLatest(localArr, remoteArr) {
+      const map = new Map();
+      (Array.isArray(remoteArr) ? remoteArr : []).forEach(item => {
+        if (item && item.id !== undefined) map.set(String(item.id), item);
+      });
+      (Array.isArray(localArr) ? localArr : []).forEach(item => {
+        if (item && item.id !== undefined && !map.has(String(item.id))) {
+          map.set(String(item.id), item);
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+    }
 
     function loadFromStorage() {
       masterData = JSON.parse(JSON.stringify(DEFAULT_MASTER_DATA));
@@ -1809,7 +1850,16 @@
       const sifat = document.getElementById('num-sifat')?.value || 'B';
       const rawUrut = (document.getElementById('num-urut')?.value || '001').trim();
       const urutFormatted = /^\d+$/.test(rawUrut) ? rawUrut.padStart(3, '0') : rawUrut;
-      const klasifikasi = (document.getElementById('num-klasifikasi')?.value || 'OT.01.2').trim();
+      const klasSelect = document.getElementById('num-klasifikasi');
+      const klasCustom = document.getElementById('num-klasifikasi-custom');
+      let klasifikasi = 'OT.01.2';
+      if (klasSelect) {
+        if (klasSelect.value === 'CUSTOM') {
+          klasifikasi = (klasCustom?.value || 'OT.01.2').trim();
+        } else {
+          klasifikasi = klasSelect.value.trim();
+        }
+      }
       const d = parseDateDDMMYYYY(document.getElementById('surat-tanggal')?.value);
       const month = d.getMonth() + 1;
       const year = d.getFullYear();
@@ -1819,6 +1869,37 @@
       const fullInput = document.getElementById('num-full');
       if (fullInput) fullInput.value = fullNo;
       renderPreview();
+    }
+
+    function setKlasifikasiValue(codeVal) {
+      const klasSelect = document.getElementById('num-klasifikasi');
+      const klasCustom = document.getElementById('num-klasifikasi-custom');
+      if (!klasSelect) return;
+      const cleanCode = (codeVal || 'OT.01.2').trim();
+      const hasOption = Array.from(klasSelect.options).some(opt => opt.value === cleanCode && opt.value !== 'CUSTOM');
+      if (hasOption) {
+        klasSelect.value = cleanCode;
+        if (klasCustom) klasCustom.classList.add('hidden');
+      } else {
+        klasSelect.value = 'CUSTOM';
+        if (klasCustom) {
+          klasCustom.value = cleanCode;
+          klasCustom.classList.remove('hidden');
+        }
+      }
+    }
+
+    function handleKlasifikasiChange(val) {
+      const klasCustom = document.getElementById('num-klasifikasi-custom');
+      if (klasCustom) {
+        if (val === 'CUSTOM') {
+          klasCustom.classList.remove('hidden');
+          klasCustom.focus();
+        } else {
+          klasCustom.classList.add('hidden');
+        }
+      }
+      buildNomorSurat();
     }
 
     function triggerAutoCloudSyncOnInput(delayMs = 1200) {
@@ -2013,7 +2094,8 @@
       if (isValidAppsScriptExecUrl(activeWebhook)) {
         await pullFromGoogleDrive(true);
       }
-      showToast(`Nomor surat disusun ulang untuk tahun ${yyyy} (No. ${masterData.nextUrut}).`, 'info');
+      isInitialCloudSyncDone = true;
+      showToast(`Sinkronisasi selesai • Nomor surat tahun ${yyyy}: No. ${masterData.nextUrut}.`, 'info');
     });
 
     function getDefaultTemplateData(tpl) {
@@ -2059,136 +2141,140 @@
       }
       if (tpl === 'kekeliruan') {
         return {
+          jenisKekeliruan: 'nama_suami', // 'nama_suami' | 'nama_istri' | 'nama_suami_istri' | 'suami_ayah' | 'istri_ayah' | 'nik_suami' | 'nik_istri' | 'nik_keduanya' | 'ttl_suami' | 'ttl_istri' | 'ttl_keduanya' | 'keduanya'
+          pihakTerdampak: 'suami', // 'suami' | 'istri' | 'keduanya'
+          objekKekeliruanCustom: 'ada kekeliruan penulisan nama SUAMI',
           nomorAkta: '06/02/11/93',
           seriAkta: 'LA',
           nomorPorporasi: '1125334',
-          tertulisSuamiNik: '6106111704690001',
-          tertulisSuamiNama: 'SALEH',
-          tertulisSuamiBin: 'JUFRI',
-          tertulisSuamiTtl: 'SEMUNTAI, 17 APRIL 1969',
-          tertulisIstriNik: '6106114103680001',
-          tertulisIstriNama: 'ANA RUHANA',
-          tertulisIstriBinti: 'YAKOBUS LIDANG',
-          tertulisIstriTtl: 'BEKUAN, 1 MARET 1968',
-          seharusnyaSuamiNik: '6106111704690001',
-          seharusnyaSuamiNama: 'SALEH',
-          seharusnyaSuamiBin: 'JUFRI',
-          seharusnyaSuamiTtl: 'SEMUNTAI, 17 APRIL 1969',
-          seharusnyaIstriNik: '6106114103680001',
-          seharusnyaIstriNama: 'YOHANA ANA',
-          seharusnyaIstriBinti: 'YAKOBUS LIDANG',
-          seharusnyaIstriTtl: 'BEKUAN, 1 MARET 1968',
-          dokumenRujukan: 'Kartu Tanda Penduduk (KTP)'
+          tertulisSuamiNik: '',
+          tertulisSuamiNama: 'AHMAD YANI',
+          tertulisSuamiBin: 'SULAIMAN',
+          tertulisSuamiTtl: '',
+          tertulisIstriNik: '',
+          tertulisIstriNama: 'SITI AMINAH',
+          tertulisIstriBinti: 'ABDULLAH',
+          tertulisIstriTtl: '',
+          seharusnyaSuamiNik: '',
+          seharusnyaSuamiNama: 'ACHMAD YANI',
+          seharusnyaSuamiBin: 'SULAIMAN',
+          seharusnyaSuamiTtl: '',
+          seharusnyaIstriNik: '',
+          seharusnyaIstriNama: 'SITI AMINAH',
+          seharusnyaIstriBinti: 'ABDULLAH',
+          seharusnyaIstriTtl: '',
+          dokumenRujukan: 'Kartu Tanda Penduduk (KTP) dan Kartu Keluarga (KK)'
         };
       }
       if (tpl === 'penolakan_n7') {
         return {
           lampiran: '-',
-          perihal: 'Pemberitahuan kekurangan syarat /\nPenolakan nikah / rujuk',
-          calonPria: 'BERAUK SANTANA BIN SUKI',
-          calonWanita: 'RIANA ADRIANI BINTI HADIAL',
+          perihal: 'Pemberitahuan Kekurangan Syarat /\nPenolakan Perkawinan',
+          calonPria: 'BUDI SANTOSO BIN RAHMAT',
+          calonWanita: 'ANI WIJAYA BINTI HENDRA',
           tempatTujuan: 'Tempat',
           statusMode: 'ditolak',
-          syaratKurangList: [
-            'Batas minimal usia menikah adalah 19 tahun sesuai dengan UU No. 16 Tahun 2019'
-          ],
-          alasanTolakList: [
-            'Penetapan dispensasi perkawinan dari Pengadilan Agama'
-          ]
+          syaratKurangList: [''],
+          alasanTolakList: ['Penetapan dispensasi perkawinan dari Pengadilan Agama (calon pengantin belum berusia 19 tahun)']
         };
       }
       if (tpl === 'surat_tugas') {
         return {
-          menimbangA: 'Bahwa sehubungan dengan akan dilaksanakannya Sosialisasi PTSP Online dan Persidangan Online;',
-          menimbangB: 'Bahwa yang namanya tercantum dalam surat tugas ini dipandang cakap dan mampu untuk melaksanakan tugas sebagaimana dimaksud pada huruf a.',
-          dasar: 'Undangan Pengadilan Agama Putussibau nomor: 753/KPA.W14-A7/UND.TI1.1/VII/2026 tanggal 28 Juli 2026 tentang Undangan Sosialisasi PTSP Online dan Persidangan Online.',
+          menimbangA: 'bahwa dalam rangka kelancaran pelaksanaan tugas kedinasan dan pelayanan masyarakat pada Kantor Urusan Agama Kecamatan Seberuang, dipandang perlu menugaskan pegawai;',
+          menimbangB: 'bahwa pegawai yang namanya tercantum dalam Surat Tugas ini dipandang cakap dan mampu melaksanakan tugas dimaksud;',
+          dasar: 'Undangan Kepala Kantor Kementerian Agama Kabupaten Kapuas Hulu Nomor: B-120/Kk.14.12/1/KP.01/11/2026 tanggal 20 November 2026.',
           petugas: [
-            {
-              nama: 'Masrur Ridwan, S.H.',
-              nip: '199909292025051004',
-              golongan: 'Penata Muda (III/a)',
-              jabatan: 'Penghulu Ahli Pertama',
-              unit: 'KUA Seberuang'
-            }
+            { ...masterData.pegawai[0] }
           ],
-          untuk: 'Menghadiri acara tersebut di atas melalui Zoom Meetings di Kantor Urusan Agama Seberuang.',
-          tembusan: 'Yth. Kepala Kantor Kementerian Agama Kabupaten Kapuas Hulu'
+          untuk: 'Menghadiri Rapat Koordinasi Kepala KUA se-Kabupaten Kapuas Hulu di Kantor Kementerian Agama Kabupaten Kapuas Hulu.',
+          tembusan: 'Kepala Kantor Kementerian Agama Kabupaten Kapuas Hulu.'
         };
       }
-      if (tpl === 'pengaturan_penetapan') {
+      if (tpl === 'umum') {
         return {
-          jenisNaskah: 'SURAT EDARAN',
-          tentang: 'PENINGKATAN DISIPLIN DAN PELAYANAN PRIMA NIKAH DAN RUJUK DI LINGKUNGAN KANTOR URUSAN AGAMA SEBERUANG',
-          kepadaYth: 'Seluruh Pegawai, Penghulu, Penyuluh Agama Islam, dan Pembantu PPN\ndi Wilayah Kecamatan Seberuang',
-          isiNaskah: 'Assalamu\'alaikum Wr. Wb.\n\nDalam rangka meningkatkan kualitas pelayanan publik serta tertib administrasi pencatatan nikah dan rujuk pada Kantor Urusan Agama Kecamatan Seberuang, bersama ini disampaikan hal-hal sebagai berikut:\n\n1. Setiap pegawai wajib hadir tepat waktu dan mengisi daftar hadir elektronik sesuai ketentuan yang berlaku.\n2. Pemeriksaan berkas pendaftaran nikah (Model N1 sampai N4) dilaksanakan secara cermat dan transparan tanpa pungutan liar.\n3. Seluruh arsip surat masuk, surat keluar, dan buku tamu wajib dicatat secara berkala pada buku agenda.\n\nDemikian Surat Edaran ini disampaikan untuk dilaksanakan dengan penuh tanggung jawab.\n\nWassalamu\'alaikum Wr. Wb.'
+          sifatText: 'Biasa',
+          lampiran: '-',
+          perihal: 'Undangan Rapat Koordinasi',
+          kepadaYth: 'Ketua Pengurus Masjid se-Kecamatan Seberuang',
+          diTempat: 'Tempat',
+          paragrafPembuka: 'Assalamu\'alaikum Wr. Wb.\nDengan hormat, dalam rangka meningkatkan sinergi pembinaan kemasjidan dan pelayanan keagamaan di wilayah Kecamatan Seberuang, bersama ini kami mengundang Bapak/Ibu untuk hadir pada kegiatan yang akan dilaksanakan pada:',
+          isiUtama: 'Hari / Tanggal : Senin, 14 Desember 2026\nWaktu          : Pukul 09.00 WIB s.d. selesai\nTempat         : Balai Nikah dan Manasik Haji KUA Seberuang\nAcara          : Koordinasi Pengelolaan Data SIMAS dan Kemasjidan',
+          paragrafPenutup: 'Demikian undangan ini kami sampaikan, atas perhatian dan kehadirannya diucapkan terima kasih.\nWassalamu\'alaikum Wr. Wb.'
         };
       }
       if (tpl === 'sertifikat_muallaf') {
         return {
-          nama: 'MARIA MAGDALENA TINA',
-          ttl: 'Tepuai, 6 November 2003',
-          nik: '6106114611030001',
+          nama: 'MARIA MAGDALENA',
+          ttl: 'Seberuang, 15 Agustus 1998',
+          nik: '6106115508980001',
           jenisKelamin: 'Perempuan',
           agamaSebelumnya: 'Katholik',
-          alamat: 'Dusun Pala Hilir, Desa Ranyai, Kecamatan Seberuang, Kabupaten Kapuas Hulu, Kalimantan Barat',
-          hariTanggalIkrar: 'Senin, 12 Oktober 2026 / 10 Jumadil Akhir 1448 H',
-          pembimbing: 'Bapak Saripudin',
-          saksi1: 'Bapak Sahrul Hairi',
-          saksi2: 'Bapak Zairin'
+          alamat: 'Dusun Tanjung Raya RT 002/RW 001 Desa Pala Kota Kec. Seberuang Kab. Kapuas Hulu',
+          hariTanggalIkrar: 'Jumat, 04 Desember 2026 M / 23 Jumadil Akhir 1448 H',
+          pembimbing: `${masterData.kepalaNama} (Kepala KUA Seberuang)`,
+          saksi1: 'Sahrul Hairi',
+          saksi2: 'Zairin'
         };
       }
       if (tpl === 'rekomendasi_masjid') {
         return {
-          inputMode: 'template', // 'template' | 'upload_pdf'
-          namaMasjid: 'DARUL MUTTAQIN',
-          nomorIdMasjid: '01.4.20.06.11.000001',
-          tipologi: 'Masjid Jami',
-          alamatMasjid: 'JLN. TANJUNG PURA DUSUN SEJIRAM',
-          tujuanBantuan: 'Untuk dapat mengajukan permohonan dan menerima bantuan dana dari Pemerintah Pusat / Pemerintah Daerah, dalam rangka meningkatkan kualitas sarana dan prasarana rumah ibadah bagi masyarakat muslim di sekitarnya.',
-          qrMode: 'auto', // 'auto' | 'custom_image'
-          qrContent: 'https://simas.kemenag.go.id/profil/masjid/180145',
+          inputMode: 'template',
+          namaMasjid: MASJID_PRESETS[0].nama,
+          nomorIdMasjid: MASJID_PRESETS[0].idMasjid,
+          tipologi: MASJID_PRESETS[0].tipologi,
+          alamatMasjid: MASJID_PRESETS[0].alamat,
+          qrContent: MASJID_PRESETS[0].qrContent,
+          qrMode: 'auto',
           customQrBase64: '',
+          tujuanBantuan: 'Adalah benar terdaftar pada Sistem Informasi Masjid (SIMAS) Kementerian Agama Republik Indonesia dan berada di wilayah binaan Kantor Urusan Agama Kecamatan Seberuang. Surat rekomendasi ini diberikan sebagai kelengkapan administrasi permohonan bantuan sarana dan prasarana rumah ibadah.',
           uploadedPdfName: '',
           uploadedPdfDataUrl: ''
         };
       }
       if (tpl === 'rekomendasi_nikah') {
         return {
-          inputMode: 'template', // 'template' | 'upload_pdf'
-          nomorPendaftaran: 'ND00016106151112026',
-          lampiran: '1 BERKAS',
-          perihal: 'REKOMENDASI',
-          kuaTujuan: 'KUA SILAT HILIR KABUPATEN KAPUAS HULU',
+          inputMode: 'template',
+          nomorPendaftaran: '0045/Kua.14.12.16/PW.01/12/2026',
+          lampiran: '1 (Satu) Berkas',
+          perihal: 'Rekomendasi Nikah',
+          kuaTujuan: 'KUA Kecamatan Putussibau Utara',
           pemohonGenderLabel: 'Perempuan',
           pemohonNik: '6106116101040001',
-          pemohonNama: 'ANGELINA POPI',
-          pemohonBinBinti: 'Aloysius Supardi',
+          pemohonNama: 'NURUL HIDAYAH',
+          pemohonBinBinti: 'ABDUL RAHMAN',
           pemohonTtl: 'Landau, 21 Januari 2004',
           pemohonJk: 'Perempuan',
           pemohonWarga: 'WNI',
           pemohonAgama: 'Islam',
-          pemohonPekerjaan: 'Pelajar/mahasiswa',
-          pemohonAlamat: 'DUSUN LANDAU, RT 001/RW 000, BELIKAI, SEBERUANG, KAB. KAPUAS HULU, KALIMANTAN BARAT',
+          pemohonPekerjaan: 'Mengurus Rumah Tangga',
+          pemohonAlamat: 'Dusun Landau Desa Belikai Kec. Seberuang Kab. Kapuas Hulu',
           pemohonStatus: 'Belum Kawin',
           pasanganGenderLabel: 'Laki-laki',
           pasanganNik: '6106152006980001',
-          pasanganNama: 'HENDRA',
-          pasanganBinBinti: '-',
-          pasanganTtl: 'Nanga Nuar, 20 Juni 1998',
+          pasanganNama: 'MUHAMMAD RIZKI',
+          pasanganBinBinti: 'HASAN BASRI',
+          pasanganTtl: 'Putussibau, 20 Juni 1998',
           pasanganJk: 'Laki - Laki',
           pasanganWarga: 'WNI',
           pasanganAgama: 'Islam',
           pasanganPekerjaan: 'Wiraswasta',
-          pasanganAlamat: 'DUSUN PANCA USAHA, RT 004/RW 000, MIAU MERAH, SILAT HILIR, KAB. KAPUAS HULU, KALIMANTAN BARAT',
+          pasanganAlamat: 'Kelurahan Hilir Kantor Kec. Putussibau Utara Kab. Kapuas Hulu',
           pasanganStatus: 'Belum Kawin',
           uploadedPdfName: '',
           uploadedPdfDataUrl: ''
         };
       }
+      if (tpl === 'pengaturan_penetapan') {
+        return {
+          jenisNaskah: 'SURAT EDARAN',
+          tentang: 'PELAYANAN PENCATATAN NIKAH DAN BIMBINGAN PERKAWINAN DI KANTOR URUSAN AGAMA KECAMATAN SEBERUANG',
+          kepadaYth: '1. Kepala Desa se-Kecamatan Seberuang\n2. Pembantu Pegawai Pencatat Nikah (P3N) / Modin Desa\n3. Masyarakat Kecamatan Seberuang',
+          isiNaskah: 'Dalam rangka meningkatkan tertib administrasi pencatatan nikah serta kualitas pelayanan publik pada Kantor Urusan Agama Kecamatan Seberuang sesuai Peraturan Menteri Agama Nomor 30 Tahun 2024 tentang Pencatatan Pernikahan, dengan ini disampaikan hal-hal sebagai berikut:\n\n1. Pendaftaran kehendak nikah dilaksanakan paling lambat 10 (sepuluh) hari kerja sebelum pelaksanaan akad nikah.\n2. Calon pengantin wajib melengkapi dokumen persyaratan nikah yang sah dan sesuai dengan data kependudukan (KTP-el, Kartu Keluarga, dan Akta Kelahiran).\n3. Calon pengantin diimbau mengikuti Bimbingan Perkawinan (Bimwin) yang diselenggarakan oleh KUA Kecamatan Seberuang.\n\nDemikian Surat Edaran ini disampaikan untuk menjadi perhatian dan dilaksanakan sebagaimana mestinya.'
+        };
+      }
       if (tpl === 'upload_lainnya') {
         return {
-          inputMode: 'upload_pdf',
-          jenisCustom: 'Surat Keterangan / Berita Acara / Piagam',
+          jenisCustom: 'Berita Acara / Surat Keterangan Lainnya',
           perihal: '',
           tujuanSurat: '',
           keteranganTambahan: '',
@@ -2196,236 +2282,260 @@
           uploadedPdfDataUrl: ''
         };
       }
-      return {
-        sifatText: 'Biasa',
-        lampiran: '-',
-        perihal: 'Rekomendasi Kegiatan Keagamaan / Bimbingan Perkawinan',
-        kepadaYth: 'Pengurus Masjid / Majelis Taklim',
-        diTempat: 'Seberuang',
-        paragrafPembuka: 'Assalamu\'alaikum Wr. Wb.\nDengan hormat, menindaklanjuti permohonan yang disampaikan kepada Kantor Urusan Agama Kecamatan Seberuang, bersama ini kami sampaikan hal-hal sebagai berikut:',
-        isiUtama: '1. Mendukung penuh pelaksanaan kegiatan pembinaan keagamaan masyarakat di wilayah Kecamatan Seberuang.\n2. Agar pengurus senantiasa berkoordinasi dengan Penyuluh Agama Islam dan Kepala KUA Seberuang.',
-        paragrafPenutup: 'Demikian surat ini disampaikan untuk dipergunakan sebagaimana mestinya. Atas perhatian dan kerja samanya diucapkan terima kasih.\nWassalamu\'alaikum Wr. Wb.'
-      };
+      return {};
     }
 
-    function selectTemplate(tpl, showNotif = true) {
+    function selectTemplate(tpl, resetData = true) {
       currentTemplate = tpl;
-      activePengantarPreset = '';
-      formData = JSON.parse(JSON.stringify(getDefaultTemplateData(tpl)));
+      if (resetData || !formData || Object.keys(formData).length === 0) {
+        formData = getDefaultTemplateData(tpl);
+      }
 
-      // Update active card styling
-      document.querySelectorAll('.tpl-card').forEach(card => {
-        const isSelected = card.dataset.tpl === tpl;
-        if (isSelected) {
-          card.className = 'tpl-card text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition flex items-start gap-2.5';
-          card.querySelector('div:first-child').className = 'w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+      document.querySelectorAll('.tpl-card').forEach(btn => {
+        const isActive = btn.getAttribute('data-tpl') === tpl;
+        const iconBox = btn.querySelector('div:first-child');
+        if (isActive) {
+          btn.className = 'tpl-card text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 transition flex items-start gap-2.5' + (tpl === 'upload_lainnya' ? ' sm:col-span-2' : '');
+          if (iconBox) iconBox.className = 'w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
         } else {
-          card.className = 'tpl-card text-left p-3 rounded-xl border border-slate-200 hover:border-emerald-400 bg-white transition flex items-start gap-2.5';
-          card.querySelector('div:first-child').className = 'w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5';
+          btn.className = 'tpl-card text-left p-3 rounded-xl border border-slate-200 hover:border-emerald-400 bg-white transition flex items-start gap-2.5' + (btn.getAttribute('data-tpl') === 'upload_lainnya' ? ' sm:col-span-2' : '');
+          if (iconBox) iconBox.className = 'w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5';
         }
       });
 
-      document.getElementById('active-template-label').textContent = TEMPLATE_NAMES[tpl];
-      document.getElementById('num-klasifikasi').value = TEMPLATE_DEFAULT_KLASIFIKASI[tpl] || 'OT.01.2';
+      const labelEl = document.getElementById('active-template-label');
+      if (labelEl) labelEl.textContent = TEMPLATE_NAMES[tpl] || tpl;
 
-      // Sinkronkan nomor urut lintas semua template & upload surat di luar template agar tidak tumpang tindih
-      const activeYear = parseDateDDMMYYYY(document.getElementById('surat-tanggal')?.value).getFullYear();
-      ensureYearNumberReset(activeYear);
+      const sifatEl = document.getElementById('num-sifat');
+      const klasEl = document.getElementById('num-klasifikasi');
+      const fontEl = document.getElementById('naskah-font-mode');
 
-      document.getElementById('naskah-font-mode').value = tpl === 'pengaturan_penetapan' ? 'bookman' : 'arial';
-
-      const globalPdfBox = document.getElementById('global-signed-pdf-box');
-      if (globalPdfBox) {
-        if (tpl === 'upload_lainnya') {
-          globalPdfBox.classList.add('hidden');
-        } else {
-          globalPdfBox.classList.remove('hidden');
-        }
+      if (sifatEl) {
+        if (tpl === 'surat_tugas') sifatEl.value = 'ST';
+        else if (tpl === 'pengaturan_penetapan') sifatEl.value = 'KP';
+        else sifatEl.value = 'B';
+      }
+      if (klasEl && TEMPLATE_DEFAULT_KLASIFIKASI[tpl]) {
+        setKlasifikasiValue(TEMPLATE_DEFAULT_KLASIFIKASI[tpl]);
+      }
+      if (fontEl) {
+        fontEl.value = tpl === 'pengaturan_penetapan' ? 'bookman' : 'arial';
       }
 
-      clearGlobalSignedPdf(false);
       buildNomorSurat();
       renderDynamicForm();
       renderPreview();
-
-      if (showNotif) {
-        showToast(`Template "${TEMPLATE_NAMES[tpl]}" dimuat.`, 'info');
-      }
     }
 
     function resetCurrentTemplate() {
-      formData = JSON.parse(JSON.stringify(getDefaultTemplateData(currentTemplate)));
-      clearGlobalSignedPdf(false);
+      activePengantarPreset = '';
+      formData = getDefaultTemplateData(currentTemplate);
       renderDynamicForm();
       renderPreview();
-      showToast('Data contoh bawaan dikembalikan.', 'info');
+      showToast('Data formulir dikembalikan ke contoh bawaan.', 'info');
     }
 
-    /**
-     * ============================================================================
-     * RENDER FORM DINAMIS (LANGKAH 3)
-     * ============================================================================
-     */
-    function updateField(key, val) {
-      formData[key] = val;
+    function updateField(key, value) {
+      formData[key] = value;
       renderPreview();
-      triggerAutoCloudSyncOnInput(1200);
     }
 
     function renderDynamicForm() {
       const container = document.getElementById('dynamic-form-container');
+      if (!container) return;
       let html = '';
 
       if (currentTemplate === 'pengantar') {
         html = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <label class="block text-[11px] font-bold text-emerald-950">Isi Cepat Laporan Rutin Bulanan KUA Seberuang</label>
+            <select onchange="applyPengantarPreset(this.value, true)" class="w-full rounded-lg border border-emerald-300 px-2.5 py-1.5 text-xs bg-white font-medium text-slate-800">
+              <option value="">-- Pilih Template Pengantar Cepat --</option>
+              <option value="lckb_pegawai" ${activePengantarPreset === 'lckb_pegawai' ? 'selected' : ''}>Pengantar LCKB, Daftar Hadir, Uang Makan &amp; Tukin Pegawai</option>
+              <option value="nr" ${activePengantarPreset === 'nr' ? 'selected' : ''}>Pengantar Laporan NR Model L1 - L5 Bulanan</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Kepada Yth. (Tujuan Surat)</label>
-              <textarea rows="2" oninput="updateField('kepadaYth', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">${escapeHtml(formData.kepadaYth)}</textarea>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kepada Yth.</label>
+              <textarea rows="2" oninput="updateField('kepadaYth', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">${escapeHtml(formData.kepadaYth)}</textarea>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Di (Tempat Tujuan)</label>
-              <input type="text" value="${escapeAttr(formData.diTempat)}" oninput="updateField('diTempat', this.value)" placeholder="Contoh: Putussibau" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Di (Tempat Tujuan)</label>
+              <input type="text" value="${escapeAttr(formData.diTempat)}" oninput="updateField('diTempat', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Preset Cepat Laporan Bulanan</label>
-              <select onchange="applyPengantarPreset(this.value)" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-slate-50">
-                <option value="">-- Pilih Preset Laporan --</option>
-                <option value="lckb_pegawai">LCKB</option>
-                <option value="nr">Laporan NR</option>
-              </select>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. Telepon Pengirim</label>
+              <input type="text" value="${escapeAttr(formData.noTelepon || '')}" oninput="updateField('noTelepon', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
             </div>
           </div>
-
-          <div class="space-y-3 pt-2">
+          <div class="space-y-2.5 pt-1">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">Daftar Naskah Dinas / Barang yang Dikirim</span>
+              <span class="text-xs font-bold text-slate-800">Daftar Naskah Dinas / Barang</span>
               <button type="button" onclick="addPengantarItem()" class="text-xs font-semibold text-emerald-700 hover:underline">
                 <i class="fa-solid fa-plus"></i> Tambah Baris
               </button>
             </div>
-            ${formData.items.map((item, idx) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            ${(formData.items || []).map((it, idx) => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-emerald-800">Item #${idx + 1}</span>
+                  <span class="text-[11px] font-bold text-slate-700">Baris #${idx + 1}</span>
                   ${formData.items.length > 1 ? `<button type="button" onclick="removePengantarItem(${idx})" class="text-xs text-red-600 hover:underline">Hapus</button>` : ''}
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Naskah Dinas / Barang</label>
-                  <textarea rows="3" oninput="updatePengantarItem(${idx}, 'namaBarang', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">${escapeHtml(item.namaBarang)}</textarea>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Naskah Dinas / Barang yang Dikirim</label>
+                  <textarea rows="3" oninput="updatePengantarItem(${idx}, 'namaBarang', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">${escapeHtml(it.namaBarang)}</textarea>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Banyaknya</label>
-                    <input type="text" value="${escapeAttr(item.banyaknya)}" oninput="updatePengantarItem(${idx}, 'banyaknya', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Banyaknya</label>
+                    <input type="text" value="${escapeAttr(it.banyaknya)}" oninput="updatePengantarItem(${idx}, 'banyaknya', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Keterangan</label>
-                    <textarea rows="2" oninput="updatePengantarItem(${idx}, 'keterangan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">${escapeHtml(item.keterangan)}</textarea>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Keterangan</label>
+                    <textarea rows="2" oninput="updatePengantarItem(${idx}, 'keterangan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">${escapeHtml(it.keterangan)}</textarea>
                   </div>
                 </div>
               </div>
             `).join('')}
           </div>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <div class="text-xs font-bold text-slate-700">Kolom Penerima &amp; Catatan Lembar Kedua</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Diterima Tanggal</label>
-                <input type="text" value="${escapeAttr(formData.diterimaTanggal || '........................')}" oninput="updateField('diterimaTanggal', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jabatan Penerima</label>
-                <input type="text" value="${escapeAttr(formData.penerimaJabatan || '..........')}" oninput="updateField('penerimaJabatan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Penerima (Opsional)</label>
-                <input type="text" value="${escapeAttr(formData.penerimaNama || '.........................')}" oninput="updateField('penerimaNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIP Penerima (Opsional)</label>
-                <input type="text" value="${escapeAttr(formData.penerimaNip || '..................')}" oninput="updateField('penerimaNip', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. Telepon</label>
-                <input type="text" value="${escapeAttr(formData.noTelepon || '')}" oninput="updateField('noTelepon', this.value)" placeholder="Kosongkan jika diisi manual" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. Faksimili</label>
-                <input type="text" value="${escapeAttr(formData.noFaksimili || '')}" oninput="updateField('noFaksimili', this.value)" placeholder="Kosongkan jika diisi manual" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Kaki</label>
-                <input type="text" value="${escapeAttr(formData.catatan || 'Setelah diterima, lembar kedua harap dikirimkan kembali kepada pengirim')}" oninput="updateField('catatan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-              </div>
-            </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Kaki Surat Pengantar</label>
+            <input type="text" value="${escapeAttr(formData.catatan || '')}" oninput="updateField('catatan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
           </div>
         `;
       } else if (currentTemplate === 'belum_tercatat') {
         html = `
-          <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
-            <div class="text-xs font-bold text-emerald-900">Data Pihak Suami</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+            <div class="text-xs font-bold text-emerald-950">Identitas Pihak Suami</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap (bin)</label>
-                <input type="text" value="${escapeAttr(formData.suamiNama)}" oninput="updateField('suamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap &amp; Bin</label>
+                <input type="text" value="${escapeAttr(formData.suamiNama)}" oninput="updateField('suamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIK (16 Digit)</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami</label>
                 <input type="text" maxlength="16" value="${escapeAttr(formData.suamiNik)}" oninput="updateField('suamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tempat, Tanggal Lahir</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir</label>
                 <input type="text" value="${escapeAttr(formData.suamiTtl)}" oninput="updateField('suamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pekerjaan</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Pekerjaan</label>
                 <input type="text" value="${escapeAttr(formData.suamiPekerjaan)}" oninput="updateField('suamiPekerjaan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Agama & Kewarganegaraan</label>
-                <input type="text" value="${escapeAttr(formData.suamiAgama)}" oninput="updateField('suamiAgama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Kewarganegaraan / Agama</label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input type="text" value="${escapeAttr(formData.suamiWarga)}" oninput="updateField('suamiWarga', this.value)" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
+                  <input type="text" value="${escapeAttr(formData.suamiAgama)}" oninput="updateField('suamiAgama', this.value)" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
+                </div>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat Lengkap</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Alamat Lengkap Suami</label>
                 <input type="text" value="${escapeAttr(formData.suamiAlamat)}" oninput="updateField('suamiAlamat', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
               </div>
             </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2.5">
-            <div class="text-xs font-bold text-amber-900">Data Pihak Istri</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
+            <div class="text-xs font-bold text-amber-950">Identitas Pihak Istri</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap (binti)</label>
-                <input type="text" value="${escapeAttr(formData.istriNama)}" oninput="updateField('istriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap &amp; Binti</label>
+                <input type="text" value="${escapeAttr(formData.istriNama)}" oninput="updateField('istriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIK (16 Digit)</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri</label>
                 <input type="text" maxlength="16" value="${escapeAttr(formData.istriNik)}" oninput="updateField('istriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tempat, Tanggal Lahir</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir</label>
                 <input type="text" value="${escapeAttr(formData.istriTtl)}" oninput="updateField('istriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Pekerjaan</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Pekerjaan</label>
                 <input type="text" value="${escapeAttr(formData.istriPekerjaan)}" oninput="updateField('istriPekerjaan', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Agama</label>
-                <input type="text" value="${escapeAttr(formData.istriAgama)}" oninput="updateField('istriAgama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Kewarganegaraan / Agama</label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input type="text" value="${escapeAttr(formData.istriWarga)}" oninput="updateField('istriWarga', this.value)" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
+                  <input type="text" value="${escapeAttr(formData.istriAgama)}" oninput="updateField('istriAgama', this.value)" class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white" />
+                </div>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat Lengkap</label>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Alamat Lengkap Istri</label>
                 <input type="text" value="${escapeAttr(formData.istriAlamat)}" oninput="updateField('istriAlamat', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
               </div>
             </div>
           </div>
         `;
       } else if (currentTemplate === 'kekeliruan') {
+        const modeKekeliruan = formData.jenisKekeliruan || 'nama_suami';
+        const defaultPihak = (modeKekeliruan === 'nama_suami' || modeKekeliruan === 'bapak_suami' || modeKekeliruan === 'suami_ayah' || modeKekeliruan === 'nik_suami' || modeKekeliruan === 'ttl_suami')
+          ? 'suami'
+          : ((modeKekeliruan === 'nama_istri' || modeKekeliruan === 'bapak_istri' || modeKekeliruan === 'istri_ayah' || modeKekeliruan === 'nik_istri' || modeKekeliruan === 'ttl_istri')
+            ? 'istri'
+            : 'keduanya');
+        const pihakMode = formData.pihakTerdampak || defaultPihak;
+        const showSuami = pihakMode === 'suami' || pihakMode === 'keduanya';
+        const showIstri = pihakMode === 'istri' || pihakMode === 'keduanya';
+        const objekDefaultMap = {
+          nama_suami: 'ada kekeliruan penulisan nama SUAMI',
+          bapak_suami: 'ada kekeliruan penulisan nama bapak SUAMI',
+          nama_istri: 'ada kekeliruan penulisan nama ISTRI',
+          bapak_istri: 'ada kekeliruan penulisan nama bapak ISTRI',
+          tempat_lahir: 'ada kekeliruan penulisan nama tempat lahir',
+          tanggal_lahir: 'ada kekeliruan penulisan tanggal lahir',
+          nama_suami_istri: 'ada kekeliruan penulisan nama SUAMI dan ISTRI',
+          suami_ayah: 'ada kekeliruan penulisan nama bapak SUAMI',
+          istri_ayah: 'ada kekeliruan penulisan nama bapak ISTRI',
+          nik_suami: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) SUAMI',
+          nik_istri: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) ISTRI',
+          nik_keduanya: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) SUAMI dan ISTRI',
+          ttl_suami: 'ada kekeliruan penulisan nama tempat lahir',
+          ttl_istri: 'ada kekeliruan penulisan nama tempat lahir',
+          ttl_keduanya: 'ada kekeliruan penulisan tanggal lahir',
+          keduanya: 'ada kekeliruan penulisan data SUAMI dan ISTRI'
+        };
+        const currentObjekText = (formData.objekKekeliruanCustom !== undefined && formData.objekKekeliruanCustom !== '')
+          ? formData.objekKekeliruanCustom
+          : (objekDefaultMap[modeKekeliruan] || objekDefaultMap.nama_suami);
         html = `
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-blue-950 mb-1">1. Pilih Item Kesalahan pada Buku Nikah yang Diperbaiki</label>
+              <select onchange="handleJenisKekeliruanChange(this.value)" class="w-full rounded-lg border border-blue-300 px-3 py-2 text-xs font-semibold bg-white text-slate-900">
+                <option value="nama_suami" ${modeKekeliruan === 'nama_suami' ? 'selected' : ''}>kekeliruan nama suami</option>
+                <option value="bapak_suami" ${(modeKekeliruan === 'bapak_suami' || modeKekeliruan === 'suami_ayah') ? 'selected' : ''}>kekeliruan nama bapak suami</option>
+                <option value="nama_istri" ${modeKekeliruan === 'nama_istri' ? 'selected' : ''}>kekeliruan nama istri</option>
+                <option value="bapak_istri" ${(modeKekeliruan === 'bapak_istri' || modeKekeliruan === 'istri_ayah') ? 'selected' : ''}>kekeliruan nama bapak istri</option>
+                <option value="tempat_lahir" ${modeKekeliruan === 'tempat_lahir' ? 'selected' : ''}>kekeliruan nama tempat lahir</option>
+                <option value="tanggal_lahir" ${modeKekeliruan === 'tanggal_lahir' ? 'selected' : ''}>kekeliruan tanggal lahir</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-blue-950 mb-1">2. Tampilkan Bagian Data yang Diperbaiki di Surat</label>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="setPihakKekeliruan('suami')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${pihakMode === 'suami' ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-slate-700 border-blue-200 hover:bg-blue-100/60'}">
+                  Suami Saja
+                </button>
+                <button type="button" onclick="setPihakKekeliruan('istri')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${pihakMode === 'istri' ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-slate-700 border-blue-200 hover:bg-blue-100/60'}">
+                  Istri Saja
+                </button>
+                <button type="button" onclick="setPihakKekeliruan('keduanya')" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold border transition ${pihakMode === 'keduanya' ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-slate-700 border-blue-200 hover:bg-blue-100/60'}">
+                  Suami &amp; Istri
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-blue-950 mb-1">3. Redaksi Kalimat Kesalahan di Paragraf Pembuka (Bisa Diedit Langsung)</label>
+              <input type="text" id="input-objek-kekeliruan" value="${escapeAttr(currentObjekText)}" oninput="updateField('objekKekeliruanCustom', this.value)" class="w-full rounded-lg border border-blue-300 px-2.5 py-1.5 text-xs bg-white font-medium text-slate-900" />
+            </div>
+          </div>
+
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div class="text-xs font-bold text-slate-800">Identitas Kutipan Akta Nikah / Buku Nikah</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -2447,97 +2557,105 @@
           <div class="p-3.5 rounded-xl bg-red-50/50 border border-red-200 space-y-3">
             <div class="text-xs font-bold text-red-900">1. Tertulis pada Buku Nikah (Data Lama)</div>
             
-            <div class="space-y-2 border-t border-red-200/70 pt-2">
-              <div class="text-[11px] font-bold text-red-800 uppercase tracking-wide">Data Suami (Tertulis)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami (16 Digit)</label>
-                  <input type="text" maxlength="16" placeholder="Masukkan NIK Suami atau '-'" value="${escapeAttr(formData.tertulisSuamiNik || '')}" oninput="updateField('tertulisSuamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Suami</label>
-                  <input type="text" placeholder="Nama Suami sesuai Buku Nikah" value="${escapeAttr(formData.tertulisSuamiNama)}" oninput="updateField('tertulisSuamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Bin (Nama Ayah Suami)</label>
-                  <input type="text" placeholder="Nama Ayah Suami" value="${escapeAttr(formData.tertulisSuamiBin)}" oninput="updateField('tertulisSuamiBin', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Suami</label>
-                  <input type="text" placeholder="Contoh: SEMUNTAI, 17 APRIL 1969" value="${escapeAttr(formData.tertulisSuamiTtl)}" oninput="updateField('tertulisSuamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            ${showSuami ? `
+              <div class="space-y-2 border-t border-red-200/70 pt-2">
+                <div class="text-[11px] font-bold text-red-800 uppercase tracking-wide">Data Suami (Tertulis)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami (16 Digit / Kosongkan jika tidak perlu)</label>
+                    <input type="text" maxlength="16" placeholder="Masukkan NIK Suami atau kosongkan" value="${escapeAttr(formData.tertulisSuamiNik || '')}" oninput="updateField('tertulisSuamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Suami</label>
+                    <input type="text" placeholder="Nama Suami sesuai Buku Nikah" value="${escapeAttr(formData.tertulisSuamiNama)}" oninput="updateField('tertulisSuamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Bin (Nama Ayah Suami)</label>
+                    <input type="text" placeholder="Nama Ayah Suami" value="${escapeAttr(formData.tertulisSuamiBin)}" oninput="updateField('tertulisSuamiBin', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Suami (Kosongkan jika tidak perlu)</label>
+                    <input type="text" placeholder="Contoh: SEMUNTAI, 17 APRIL 1969" value="${escapeAttr(formData.tertulisSuamiTtl || '')}" oninput="updateField('tertulisSuamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
                 </div>
               </div>
-            </div>
+            ` : ''}
 
-            <div class="space-y-2 border-t border-red-200/70 pt-2">
-              <div class="text-[11px] font-bold text-red-800 uppercase tracking-wide">Data Istri (Tertulis)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri (16 Digit)</label>
-                  <input type="text" maxlength="16" placeholder="Masukkan NIK Istri atau '-'" value="${escapeAttr(formData.tertulisIstriNik || '')}" oninput="updateField('tertulisIstriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Istri</label>
-                  <input type="text" placeholder="Nama Istri sesuai Buku Nikah" value="${escapeAttr(formData.tertulisIstriNama)}" oninput="updateField('tertulisIstriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Binti (Nama Ayah Istri)</label>
-                  <input type="text" placeholder="Nama Ayah Istri" value="${escapeAttr(formData.tertulisIstriBinti)}" oninput="updateField('tertulisIstriBinti', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Istri</label>
-                  <input type="text" placeholder="Contoh: BEKUAN, 1 MARET 1968" value="${escapeAttr(formData.tertulisIstriTtl)}" oninput="updateField('tertulisIstriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            ${showIstri ? `
+              <div class="space-y-2 border-t border-red-200/70 pt-2">
+                <div class="text-[11px] font-bold text-red-800 uppercase tracking-wide">Data Istri (Tertulis)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri (16 Digit / Kosongkan jika tidak perlu)</label>
+                    <input type="text" maxlength="16" placeholder="Masukkan NIK Istri atau kosongkan" value="${escapeAttr(formData.tertulisIstriNik || '')}" oninput="updateField('tertulisIstriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Istri</label>
+                    <input type="text" placeholder="Nama Istri sesuai Buku Nikah" value="${escapeAttr(formData.tertulisIstriNama)}" oninput="updateField('tertulisIstriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Binti (Nama Ayah Istri)</label>
+                    <input type="text" placeholder="Nama Ayah Istri" value="${escapeAttr(formData.tertulisIstriBinti)}" oninput="updateField('tertulisIstriBinti', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Istri (Kosongkan jika tidak perlu)</label>
+                    <input type="text" placeholder="Contoh: BEKUAN, 1 MARET 1968" value="${escapeAttr(formData.tertulisIstriTtl || '')}" oninput="updateField('tertulisIstriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
                 </div>
               </div>
-            </div>
+            ` : ''}
           </div>
 
           <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-3">
             <div class="text-xs font-bold text-emerald-900">2. Seharusnya Adalah (Sesuai KTP / Dokumen Sah)</div>
             
-            <div class="space-y-2 border-t border-emerald-200/70 pt-2">
-              <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">Data Suami (Seharusnya)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami (16 Digit)</label>
-                  <input type="text" maxlength="16" placeholder="Masukkan NIK Suami sesuai KTP" value="${escapeAttr(formData.seharusnyaSuamiNik || '')}" oninput="updateField('seharusnyaSuamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Suami</label>
-                  <input type="text" placeholder="Nama Suami yang benar" value="${escapeAttr(formData.seharusnyaSuamiNama)}" oninput="updateField('seharusnyaSuamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Bin (Nama Ayah Suami)</label>
-                  <input type="text" placeholder="Nama Ayah Suami yang benar" value="${escapeAttr(formData.seharusnyaSuamiBin)}" oninput="updateField('seharusnyaSuamiBin', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Suami</label>
-                  <input type="text" placeholder="Contoh: SEMUNTAI, 17 APRIL 1969" value="${escapeAttr(formData.seharusnyaSuamiTtl)}" oninput="updateField('seharusnyaSuamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            ${showSuami ? `
+              <div class="space-y-2 border-t border-emerald-200/70 pt-2">
+                <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">Data Suami (Seharusnya)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Suami (16 Digit / Kosongkan jika tidak perlu)</label>
+                    <input type="text" maxlength="16" placeholder="Masukkan NIK Suami sesuai KTP" value="${escapeAttr(formData.seharusnyaSuamiNik || '')}" oninput="updateField('seharusnyaSuamiNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Suami</label>
+                    <input type="text" placeholder="Nama Suami yang benar" value="${escapeAttr(formData.seharusnyaSuamiNama)}" oninput="updateField('seharusnyaSuamiNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Bin (Nama Ayah Suami)</label>
+                    <input type="text" placeholder="Nama Ayah Suami yang benar" value="${escapeAttr(formData.seharusnyaSuamiBin)}" oninput="updateField('seharusnyaSuamiBin', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Suami (Kosongkan jika tidak perlu)</label>
+                    <input type="text" placeholder="Contoh: SEMUNTAI, 17 APRIL 1969" value="${escapeAttr(formData.seharusnyaSuamiTtl || '')}" oninput="updateField('seharusnyaSuamiTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
                 </div>
               </div>
-            </div>
+            ` : ''}
 
-            <div class="space-y-2 border-t border-emerald-200/70 pt-2">
-              <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">Data Istri (Seharusnya)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri (16 Digit)</label>
-                  <input type="text" maxlength="16" placeholder="Masukkan NIK Istri sesuai KTP" value="${escapeAttr(formData.seharusnyaIstriNik || '')}" oninput="updateField('seharusnyaIstriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Istri</label>
-                  <input type="text" placeholder="Nama Istri yang benar" value="${escapeAttr(formData.seharusnyaIstriNama)}" oninput="updateField('seharusnyaIstriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Binti (Nama Ayah Istri)</label>
-                  <input type="text" placeholder="Nama Ayah Istri yang benar" value="${escapeAttr(formData.seharusnyaIstriBinti)}" oninput="updateField('seharusnyaIstriBinti', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Istri</label>
-                  <input type="text" placeholder="Contoh: BEKUAN, 1 MARET 1968" value="${escapeAttr(formData.seharusnyaIstriTtl)}" oninput="updateField('seharusnyaIstriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            ${showIstri ? `
+              <div class="space-y-2 border-t border-emerald-200/70 pt-2">
+                <div class="text-[11px] font-bold text-emerald-800 uppercase tracking-wide">Data Istri (Seharusnya)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">NIK Istri (16 Digit / Kosongkan jika tidak perlu)</label>
+                    <input type="text" maxlength="16" placeholder="Masukkan NIK Istri sesuai KTP" value="${escapeAttr(formData.seharusnyaIstriNik || '')}" oninput="updateField('seharusnyaIstriNik', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Nama Lengkap Istri</label>
+                    <input type="text" placeholder="Nama Istri yang benar" value="${escapeAttr(formData.seharusnyaIstriNama)}" oninput="updateField('seharusnyaIstriNama', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Binti (Nama Ayah Istri)</label>
+                    <input type="text" placeholder="Nama Ayah Istri yang benar" value="${escapeAttr(formData.seharusnyaIstriBinti)}" oninput="updateField('seharusnyaIstriBinti', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Tempat, Tanggal Lahir Istri (Kosongkan jika tidak perlu)</label>
+                    <input type="text" placeholder="Contoh: BEKUAN, 1 MARET 1968" value="${escapeAttr(formData.seharusnyaIstriTtl || '')}" oninput="updateField('seharusnyaIstriTtl', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+                  </div>
                 </div>
               </div>
-            </div>
+            ` : ''}
           </div>
 
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -2720,10 +2838,26 @@
         `;
       } else if (currentTemplate === 'umum') {
         html = `
+          <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <label class="block text-[11px] font-bold text-emerald-950">Pilih Template Cepat Surat Umum / Rekomendasi / Undangan</label>
+            <select onchange="applyUmumPreset(this.value)" class="w-full rounded-lg border border-emerald-300 px-2.5 py-1.5 text-xs bg-white font-semibold text-slate-800">
+              <option value="">-- Pilih Jenis Surat Umum / Perihal Cepat --</option>
+              <option value="undangan_rapat">Undangan Rapat Koordinasi / Pembinaan</option>
+              <option value="permohonan_data">Permohonan Data / Laporan Keagamaan</option>
+              <option value="pemberitahuan_bimwin">Pemberitahuan Jadwal Bimbingan Perkawinan (Bimwin)</option>
+              <option value="rekomendasi_umum">Surat Rekomendasi Kegiatan Keagamaan / Majelis Taklim</option>
+              <option value="keterangan_domisili">Surat Keterangan / Pengantar Administrasi Umum</option>
+            </select>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sifat</label>
-              <input type="text" value="${escapeAttr(formData.sifatText)}" oninput="updateField('sifatText', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              <select onchange="updateField('sifatText', this.value)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                <option value="Biasa" ${formData.sifatText === 'Biasa' ? 'selected' : ''}>Biasa</option>
+                <option value="Penting" ${formData.sifatText === 'Penting' ? 'selected' : ''}>Penting</option>
+                <option value="Segera" ${formData.sifatText === 'Segera' ? 'selected' : ''}>Segera</option>
+                <option value="Rahasia" ${formData.sifatText === 'Rahasia' ? 'selected' : ''}>Rahasia</option>
+              </select>
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Lampiran</label>
@@ -3101,202 +3235,60 @@
     }
 
     // Helper Rekomendasi Masjid & Rekomendasi Nikah (Mode Upload PDF / Template / QR Code)
-    function addN7Row(listKey) {
-      if (!Array.isArray(formData[listKey])) formData[listKey] = [];
-      formData[listKey].push('');
+    function setPihakKekeliruan(pihak) {
+      formData.pihakTerdampak = pihak;
       renderDynamicForm();
       renderPreview();
     }
 
-    function updateN7Row(listKey, idx, val) {
-      if (!Array.isArray(formData[listKey])) formData[listKey] = [];
-      formData[listKey][idx] = val;
-      renderPreview();
-    }
-
-    function removeN7Row(listKey, idx) {
-      if (!Array.isArray(formData[listKey])) return;
-      formData[listKey].splice(idx, 1);
-      if (formData[listKey].length === 0) formData[listKey].push('');
+    function handleJenisKekeliruanChange(newVal) {
+      const objekMap = {
+        nama_suami: 'ada kekeliruan penulisan nama SUAMI',
+        bapak_suami: 'ada kekeliruan penulisan nama bapak SUAMI',
+        nama_istri: 'ada kekeliruan penulisan nama ISTRI',
+        bapak_istri: 'ada kekeliruan penulisan nama bapak ISTRI',
+        tempat_lahir: 'ada kekeliruan penulisan nama tempat lahir',
+        tanggal_lahir: 'ada kekeliruan penulisan tanggal lahir',
+        nama_suami_istri: 'ada kekeliruan penulisan nama SUAMI dan ISTRI',
+        suami_ayah: 'ada kekeliruan penulisan nama bapak SUAMI',
+        istri_ayah: 'ada kekeliruan penulisan nama bapak ISTRI',
+        nik_suami: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) SUAMI',
+        nik_istri: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) ISTRI',
+        nik_keduanya: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) SUAMI dan ISTRI',
+        ttl_suami: 'ada kekeliruan penulisan nama tempat lahir',
+        ttl_istri: 'ada kekeliruan penulisan nama tempat lahir',
+        ttl_keduanya: 'ada kekeliruan penulisan tanggal lahir',
+        keduanya: 'ada kekeliruan penulisan data SUAMI dan ISTRI'
+      };
+      const pihakMap = {
+        nama_suami: 'suami',
+        bapak_suami: 'suami',
+        suami_ayah: 'suami',
+        nik_suami: 'suami',
+        ttl_suami: 'suami',
+        nama_istri: 'istri',
+        bapak_istri: 'istri',
+        istri_ayah: 'istri',
+        nik_istri: 'istri',
+        ttl_istri: 'istri',
+        tempat_lahir: 'keduanya',
+        tanggal_lahir: 'keduanya',
+        nama_suami_istri: 'keduanya',
+        nik_keduanya: 'keduanya',
+        ttl_keduanya: 'keduanya',
+        keduanya: 'keduanya'
+      };
+      formData.jenisKekeliruan = newVal;
+      formData.pihakTerdampak = pihakMap[newVal] || 'keduanya';
+      formData.objekKekeliruanCustom = objekMap[newVal] || objekMap.nama_suami;
+      if ((newVal === 'tempat_lahir' || newVal === 'tanggal_lahir') && !formData.tertulisSuamiTtl && !formData.tertulisIstriTtl) {
+        formData.tertulisSuamiTtl = 'SEMUNTAI, 17 APRIL 1969';
+        formData.seharusnyaSuamiTtl = 'SEMUNTAI, 17 APRIL 1969';
+      }
       renderDynamicForm();
       renderPreview();
     }
 
-    function applyN7SyaratPreset(val) {
-      if (!val) return;
-      const map = {
-        usia_19: 'Batas minimal usia menikah adalah 19 tahun sesuai dengan UU No. 16 Tahun 2019',
-        n1_n4: 'Surat Pengantar Nikah dari Kepala Desa/Lurah (Model N1 - N4) yang sah',
-        akta_cerai: 'Akta Cerai asli dari Pengadilan Agama atau Surat Kematian (Model N6)',
-        izin_ortu: 'Surat Izin Orang Tua (Model N5) karena calon pengantin belum mencapai usia 21 tahun',
-        rekom_nikah: 'Surat Rekomendasi Nikah (Model N10) dari KUA Kecamatan asal calon pengantin',
-        izin_komandan: 'Surat Izin Kawin dari Atasan / Komandan kesatuan (bagi anggota TNI/POLRI)',
-        wali_hakim: 'Keterangan keberadaan wali nasab atau permohonan penetapan wali hakim',
-        dokumen_kependudukan: 'Fotokopi KTP Elektronik, Kartu Keluarga (KK), dan Akta Kelahiran yang telah disesuaikan'
-      };
-      if (map[val]) {
-        if (!Array.isArray(formData.syaratKurangList)) formData.syaratKurangList = [];
-        if (formData.syaratKurangList.length === 1 && !formData.syaratKurangList[0].trim()) {
-          formData.syaratKurangList[0] = map[val];
-        } else {
-          formData.syaratKurangList.push(map[val]);
-        }
-        renderDynamicForm();
-        renderPreview();
-      }
-    }
-
-    function applyN7TolakPreset(val) {
-      if (!val) return;
-      const map = {
-        dispensasi_pa: 'Penetapan dispensasi perkawinan dari Pengadilan Agama (calon pengantin belum berusia 19 tahun)',
-        halangan_syari: 'Adanya halangan perkawinan berdasarkan ketentuan hukum Islam dan peraturan perundang-undangan',
-        masih_terikat: 'Salah satu pihak masih terikat dalam perkawinan yang sah dan belum memiliki Akta Cerai / Izin Pengadilan',
-        masa_iddah: 'Calon pengantin wanita masih berada dalam masa tunggu (iddah)',
-        beda_agama: 'Calon pengantin pria dan calon pengantin wanita tidak beragama Islam (berbeda agama)',
-        izin_poligami: 'Belum melampirkan Penetapan Izin Poligami dari Pengadilan Agama yang berkekuatan hukum tetap',
-        wali_tidak_sah: 'Wali nikah yang hadir tidak berhak menjadi wali sesuai urutan nasab syariat Islam',
-        berkas_tidak_lengkap: 'Tidak melengkapi persyaratan administrasi pencatatan nikah sesuai PMA Nomor 30 Tahun 2024'
-      };
-      if (map[val]) {
-        if (!Array.isArray(formData.alasanTolakList)) formData.alasanTolakList = [];
-        if (formData.alasanTolakList.length === 1 && !formData.alasanTolakList[0].trim()) {
-          formData.alasanTolakList[0] = map[val];
-        } else {
-          formData.alasanTolakList.push(map[val]);
-        }
-        renderDynamicForm();
-        renderPreview();
-      }
-    }
-
-    function setSubInputMode(mode) {
-      formData.inputMode = mode;
-      renderDynamicForm();
-      renderPreview();
-    }
-
-    function applyMasjidPreset(idxStr) {
-      if (idxStr === '') return;
-      const m = MASJID_PRESETS[parseInt(idxStr, 10)];
-      if (!m) return;
-      formData.namaMasjid = m.nama;
-      formData.nomorIdMasjid = m.idMasjid;
-      formData.tipologi = m.tipologi;
-      formData.alamatMasjid = m.alamat;
-      formData.qrContent = m.qrContent || '';
-      renderDynamicForm();
-      renderPreview();
-    }
-
-    function handleCustomQrImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        formData.customQrBase64 = e.target.result;
-        renderPreview();
-        showToast('Gambar QR Code masjid berhasil dimuat!', 'success');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleTemplateSignedPdfUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-        showToast('Harap pilih berkas format PDF (.pdf).', 'error');
-        event.target.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        formData.uploadedPdfName = file.name;
-        formData.uploadedPdfDataUrl = e.target.result;
-        renderDynamicForm();
-        renderPreview();
-        showToast(`PDF bertanda tangan "${file.name}" siap disimpan ke arsip!`, 'success');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearTemplateSignedPdf() {
-      formData.uploadedPdfName = '';
-      formData.uploadedPdfDataUrl = '';
-      renderDynamicForm();
-      renderPreview();
-    }
-
-    function handleGlobalSignedPdfUpload(event) {
-      const file = event.target.files[0];
-      const statusEl = document.getElementById('global-signed-pdf-status');
-      if (!file) {
-        clearGlobalSignedPdf(false);
-        return;
-      }
-      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-        showToast('Harap pilih berkas format PDF (.pdf).', 'error');
-        event.target.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        formData.globalSignedPdfName = file.name;
-        formData.globalSignedPdfDataUrl = e.target.result;
-        if (statusEl) {
-          statusEl.innerHTML = `
-            <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-emerald-300 text-xs mt-1">
-              <span class="font-semibold text-emerald-800 truncate"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Terlampir: ${escapeHtml(file.name)}</span>
-              <button type="button" onclick="clearGlobalSignedPdf(true)" class="text-red-600 hover:underline text-[11px] shrink-0 ml-2">Hapus</button>
-            </div>
-          `;
-        }
-        showToast(`PDF bertanda tangan "${file.name}" siap disimpan ke arsip!`, 'success');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearGlobalSignedPdf(notify = true) {
-      formData.globalSignedPdfName = '';
-      formData.globalSignedPdfDataUrl = '';
-      const inputEl = document.getElementById('global-signed-pdf-input');
-      const statusEl = document.getElementById('global-signed-pdf-status');
-      if (inputEl) inputEl.value = '';
-      if (statusEl) {
-        statusEl.innerHTML = 'Unggah scan/TTE surat yang sudah ditandatangani agar otomatis terlampir saat menekan <strong>Simpan Arsip</strong> &amp; masuk ke rekap gabungan PDF TTD.';
-      }
-      if (notify) {
-        showToast('Lampiran PDF bertanda tangan dihapus.', 'info');
-      }
-    }
-
-    function generateMasjidQrDataUrl(idMasjid, namaMasjid) {
-      if (formData.qrMode === 'custom_image' && formData.customQrBase64) {
-        return formData.customQrBase64;
-      }
-      const cleanId = (idMasjid || '').trim();
-      const cleanNama = (namaMasjid || '').trim().toUpperCase();
-      const matchedPreset = MASJID_PRESETS.find(
-        p => p.idMasjid === cleanId || p.nama.toUpperCase() === cleanNama
-      );
-      const qrPayload = matchedPreset
-        ? matchedPreset.qrContent
-        : (formData.qrContent || `ID Masjid: ${cleanId || '-'} | Nama Masjid: ${namaMasjid || '-'} | KUA Seberuang`);
-
-      try {
-        if (typeof qrcode !== 'undefined') {
-          const qr = qrcode(0, 'L');
-          qr.addData(qrPayload);
-          qr.make();
-          return qr.createDataURL(5, 2);
-        }
-      } catch (err) {
-        console.warn('QR Code error:', err);
-      }
-      return '';
-    }
-
-    // Helper array items untuk Surat Pengantar & Surat Tugas
     function applyPengantarPreset(val, refreshForm = true) {
       if (!val) return;
       activePengantarPreset = val;
@@ -3584,6 +3576,37 @@
         `;
       } else if (currentTemplate === 'kekeliruan') {
         const jabatan = document.getElementById('ttd-jabatan-mode').value;
+        const modeKekeliruan = formData.jenisKekeliruan || 'nama_suami';
+        const defaultPihak = (modeKekeliruan === 'nama_suami' || modeKekeliruan === 'bapak_suami' || modeKekeliruan === 'suami_ayah' || modeKekeliruan === 'nik_suami' || modeKekeliruan === 'ttl_suami')
+          ? 'suami'
+          : ((modeKekeliruan === 'nama_istri' || modeKekeliruan === 'bapak_istri' || modeKekeliruan === 'istri_ayah' || modeKekeliruan === 'nik_istri' || modeKekeliruan === 'ttl_istri')
+            ? 'istri'
+            : 'keduanya');
+        const pihakMode = formData.pihakTerdampak || defaultPihak;
+        const showSuami = pihakMode === 'suami' || pihakMode === 'keduanya';
+        const showIstri = pihakMode === 'istri' || pihakMode === 'keduanya';
+
+        const objekMap = {
+          nama_suami: 'ada kekeliruan penulisan nama SUAMI',
+          bapak_suami: 'ada kekeliruan penulisan nama bapak SUAMI',
+          nama_istri: 'ada kekeliruan penulisan nama ISTRI',
+          bapak_istri: 'ada kekeliruan penulisan nama bapak ISTRI',
+          tempat_lahir: 'ada kekeliruan penulisan nama tempat lahir',
+          tanggal_lahir: 'ada kekeliruan penulisan tanggal lahir',
+          nama_suami_istri: 'ada kekeliruan penulisan nama SUAMI dan ISTRI',
+          suami_ayah: 'ada kekeliruan penulisan nama bapak SUAMI',
+          istri_ayah: 'ada kekeliruan penulisan nama bapak ISTRI',
+          nik_suami: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) SUAMI',
+          nik_istri: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) ISTRI',
+          nik_keduanya: 'ada kekeliruan penulisan Nomor Induk Kependudukan (NIK) SUAMI dan ISTRI',
+          ttl_suami: 'ada kekeliruan penulisan nama tempat lahir',
+          ttl_istri: 'ada kekeliruan penulisan nama tempat lahir',
+          ttl_keduanya: 'ada kekeliruan penulisan tanggal lahir',
+          keduanya: 'ada kekeliruan penulisan data SUAMI dan ISTRI'
+        };
+        const kalimatPembukaObjek = (formData.objekKekeliruanCustom && formData.objekKekeliruanCustom.trim() !== '')
+          ? formData.objekKekeliruanCustom.trim()
+          : (objekMap[modeKekeliruan] || objekMap.nama_suami);
         bodyHtml = `
           ${getKopSuratHTML()}
           <div class="${bodyFontClass}" style="line-height:1.38;">
@@ -3593,40 +3616,48 @@
             </div>
 
             <p style="text-align:justify; margin-bottom:10px;">
-              Yang bertanda tangan di bawah ini adalah ${escapeHtml(jabatan)}, dengan ini menerangkan bahwa ada kekeliruan penulisan nama SUAMI dan ISTRI pada Kutipan Akta Nikah / Buku Nikah Nomor: <strong>${escapeHtml(formData.nomorAkta)}</strong>, dengan Seri <strong>${escapeHtml(formData.seriAkta)}</strong> dan Nomor Porporasi: <strong>${escapeHtml(formData.nomorPorporasi)}</strong> sebagai berikut:
+              Yang bertanda tangan di bawah ini adalah ${escapeHtml(jabatan)}, dengan ini menerangkan bahwa ${escapeHtml(kalimatPembukaObjek)} pada Kutipan Akta Nikah / Buku Nikah Nomor: <strong>${escapeHtml(formData.nomorAkta)}</strong>, dengan Seri <strong>${escapeHtml(formData.seriAkta)}</strong> dan Nomor Porporasi: <strong>${escapeHtml(formData.nomorPorporasi)}</strong> sebagai berikut:
             </p>
 
             <div style="font-weight:bold; margin-bottom:4px;">Tertulis</div>
-            <div style="font-weight:bold; margin-left:12px;">SUAMI</div>
-            <table class="biodata-table" style="margin-left:12px; margin-bottom:6px;">
-              ${formData.tertulisSuamiNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisSuamiNik)}</td></tr>` : ''}
-              <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisSuamiNama)}</td></tr>
-              <tr><td>Bin</td><td>:</td><td>${escapeHtml(formData.tertulisSuamiBin)}</td></tr>
-              <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.tertulisSuamiTtl)}</td></tr>
-            </table>
-            <div style="font-weight:bold; margin-left:12px;">ISTRI</div>
-            <table class="biodata-table" style="margin-left:12px; margin-bottom:10px;">
-              ${formData.tertulisIstriNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisIstriNik)}</td></tr>` : ''}
-              <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisIstriNama)}</td></tr>
-              <tr><td>Binti</td><td>:</td><td>${escapeHtml(formData.tertulisIstriBinti)}</td></tr>
-              <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.tertulisIstriTtl)}</td></tr>
-            </table>
+            ${showSuami ? `
+              <div style="font-weight:bold; margin-left:12px;">SUAMI</div>
+              <table class="biodata-table" style="margin-left:12px; margin-bottom:${showIstri ? '6px' : '10px'};">
+                ${formData.tertulisSuamiNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisSuamiNik)}</td></tr>` : ''}
+                <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisSuamiNama)}</td></tr>
+                <tr><td>Bin</td><td>:</td><td>${escapeHtml(formData.tertulisSuamiBin)}</td></tr>
+                ${formData.tertulisSuamiTtl ? `<tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.tertulisSuamiTtl)}</td></tr>` : ''}
+              </table>
+            ` : ''}
+            ${showIstri ? `
+              <div style="font-weight:bold; margin-left:12px;">ISTRI</div>
+              <table class="biodata-table" style="margin-left:12px; margin-bottom:10px;">
+                ${formData.tertulisIstriNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisIstriNik)}</td></tr>` : ''}
+                <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.tertulisIstriNama)}</td></tr>
+                <tr><td>Binti</td><td>:</td><td>${escapeHtml(formData.tertulisIstriBinti)}</td></tr>
+                ${formData.tertulisIstriTtl ? `<tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.tertulisIstriTtl)}</td></tr>` : ''}
+              </table>
+            ` : ''}
 
             <div style="font-weight:bold; margin-bottom:4px;">Seharusnya adalah</div>
-            <div style="font-weight:bold; margin-left:12px;">SUAMI</div>
-            <table class="biodata-table" style="margin-left:12px; margin-bottom:6px;">
-              ${formData.seharusnyaSuamiNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaSuamiNik)}</td></tr>` : ''}
-              <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaSuamiNama)}</td></tr>
-              <tr><td>Bin</td><td>:</td><td>${escapeHtml(formData.seharusnyaSuamiBin)}</td></tr>
-              <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.seharusnyaSuamiTtl)}</td></tr>
-            </table>
-            <div style="font-weight:bold; margin-left:12px;">ISTRI</div>
-            <table class="biodata-table" style="margin-left:12px; margin-bottom:12px;">
-              ${formData.seharusnyaIstriNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaIstriNik)}</td></tr>` : ''}
-              <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaIstriNama)}</td></tr>
-              <tr><td>Binti</td><td>:</td><td>${escapeHtml(formData.seharusnyaIstriBinti)}</td></tr>
-              <tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.seharusnyaIstriTtl)}</td></tr>
-            </table>
+            ${showSuami ? `
+              <div style="font-weight:bold; margin-left:12px;">SUAMI</div>
+              <table class="biodata-table" style="margin-left:12px; margin-bottom:${showIstri ? '6px' : '12px'};">
+                ${formData.seharusnyaSuamiNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaSuamiNik)}</td></tr>` : ''}
+                <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaSuamiNama)}</td></tr>
+                <tr><td>Bin</td><td>:</td><td>${escapeHtml(formData.seharusnyaSuamiBin)}</td></tr>
+                ${formData.seharusnyaSuamiTtl ? `<tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.seharusnyaSuamiTtl)}</td></tr>` : ''}
+              </table>
+            ` : ''}
+            ${showIstri ? `
+              <div style="font-weight:bold; margin-left:12px;">ISTRI</div>
+              <table class="biodata-table" style="margin-left:12px; margin-bottom:12px;">
+                ${formData.seharusnyaIstriNik ? `<tr><td style="width:190px;">NIK</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaIstriNik)}</td></tr>` : ''}
+                <tr><td style="width:190px;">Nama</td><td style="width:14px;">:</td><td>${escapeHtml(formData.seharusnyaIstriNama)}</td></tr>
+                <tr><td>Binti</td><td>:</td><td>${escapeHtml(formData.seharusnyaIstriBinti)}</td></tr>
+                ${formData.seharusnyaIstriTtl ? `<tr><td>Tempat, Tanggal Lahir</td><td>:</td><td>${escapeHtml(formData.seharusnyaIstriTtl)}</td></tr>` : ''}
+              </table>
+            ` : ''}
 
             <p style="text-align:justify; margin-bottom:8px;">
               Surat Keterangan ini dibuat atas permintaan yang bersangkutan untuk disesuaikan dengan ${escapeHtml(formData.dokumenRujukan)} yang bersangkutan dan apabila tidak sesuai dengan yang sebenarnya, maka yang bersangkutan bersedia dituntut sesuai dengan ketentuan dan hukum yang berlaku.
@@ -4508,7 +4539,16 @@
     function getSummaryPerihal() {
       if (currentTemplate === 'pengantar') return formData.items[0]?.namaBarang?.split('\n')[0] || 'Surat Pengantar';
       if (currentTemplate === 'belum_tercatat') return `${formData.suamiNama} & ${formData.istriNama}`;
-      if (currentTemplate === 'kekeliruan') return `Perbaikan Buku Nikah (${formData.seharusnyaSuamiNama} & ${formData.seharusnyaIstriNama})`;
+      if (currentTemplate === 'kekeliruan') {
+        const mode = formData.jenisKekeliruan || 'nama_suami_istri';
+        if (mode === 'nama_suami_istri') return `Perbaikan Nama Suami & Istri (${formData.seharusnyaSuamiNama} & ${formData.seharusnyaIstriNama})`;
+        if (mode === 'suami_ayah') return `Perbaikan Nama/Ayah Suami (${formData.seharusnyaSuamiNama} bin ${formData.seharusnyaSuamiBin})`;
+        if (mode === 'istri_ayah') return `Perbaikan Nama/Ayah Istri (${formData.seharusnyaIstriNama} binti ${formData.seharusnyaIstriBinti})`;
+        if (mode === 'ttl_suami') return `Perbaikan TTL Suami (${formData.seharusnyaSuamiNama})`;
+        if (mode === 'ttl_istri') return `Perbaikan TTL Istri (${formData.seharusnyaIstriNama})`;
+        if (mode === 'ttl_keduanya') return `Perbaikan TTL Suami & Istri (${formData.seharusnyaSuamiNama} & ${formData.seharusnyaIstriNama})`;
+        return `Perbaikan Buku Nikah (${formData.seharusnyaSuamiNama} & ${formData.seharusnyaIstriNama})`;
+      }
       if (currentTemplate === 'penolakan_n7') return `${formData.calonPria} & ${formData.calonWanita}`;
       if (currentTemplate === 'surat_tugas') return `${formData.petugas[0]?.nama || 'Pegawai'} — ${formData.untuk}`;
       if (currentTemplate === 'umum') return formData.perihal;
@@ -4569,7 +4609,9 @@
         jenisSurat: resolvedJenisSurat,
         ringkasan: getSummaryPerihal(),
         sifat: document.getElementById('num-sifat').value,
-        klasifikasi: document.getElementById('num-klasifikasi').value,
+        klasifikasi: document.getElementById('num-klasifikasi').value === 'CUSTOM'
+          ? (document.getElementById('num-klasifikasi-custom')?.value || 'OT.01.2').trim()
+          : document.getElementById('num-klasifikasi').value,
         jabatanMode: document.getElementById('ttd-jabatan-mode').value,
         tteMode: document.getElementById('ttd-tte-mode').value,
         fontMode: document.getElementById('naskah-font-mode').value,
@@ -4733,7 +4775,7 @@
       document.getElementById('num-sifat').value = item.sifat || 'B';
       document.getElementById('num-urut').value = item.urut || masterData.nextUrut;
       document.getElementById('surat-tanggal').value = item.tanggal || document.getElementById('surat-tanggal').value;
-      document.getElementById('num-klasifikasi').value = item.klasifikasi || 'OT.01.2';
+      setKlasifikasiValue(item.klasifikasi || 'OT.01.2');
       document.getElementById('num-full').value = item.nomorSurat;
       if (item.jabatanMode) document.getElementById('ttd-jabatan-mode').value = item.jabatanMode;
       if (item.tteMode) document.getElementById('ttd-tte-mode').value = item.tteMode;
@@ -5275,8 +5317,8 @@
               </td>
               <td style="width:45%; vertical-align:top; text-align:left; font-size:11pt; line-height:1.35;">
                 <div>${escapeHtml(masterData.tempat)}, ${escapeHtml(todayIndo)}</div>
-                <div>Kepala Kantor Urusan Agama ${escapeHtml(masterData.tempat)}</div>
-                <div style="height:76px;"></div>
+                <div>Kepala Kantor Urusan Agama Seberuang</div>
+                <div style="height:72px;"></div>
                 <div style="font-weight:bold; text-decoration:underline;">${escapeHtml(masterData.kepalaNama)}</div>
                 <div>NIP. ${escapeHtml(masterData.kepalaNip)}</div>
               </td>
@@ -5289,6 +5331,7 @@
 
     async function downloadRekapPdf() {
       const btn = document.getElementById('btn-rekap-pdf');
+      if (!btn) return;
       const origHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses...';
@@ -5297,16 +5340,52 @@
         const rekapCanvas = document.getElementById('rekap-canvas');
         const jenis = document.getElementById('rekap-jenis')?.value || 'keluar';
         const periode = document.getElementById('rekap-periode')?.value || 'tahunan';
-        const tahun = document.getElementById('rekap-tahun')?.value || '2026';
-
-        await renderElementToExactPdf(rekapCanvas, rekapPaper, `Rekap_${jenis}_${periode}_${tahun}_KUA_Seberuang.pdf`, false);
-        showToast('File PDF Rekapitulasi berhasil diunduh!', 'success');
+        const targetYear = document.getElementById('rekap-tahun')?.value || new Date().getFullYear();
+        await renderElementToExactPdf(rekapCanvas, rekapPaper, `Rekap_${jenis}_${periode}_${targetYear}_KUA_Seberuang.pdf`, false);
+        showToast('File PDF Rekap Agenda berhasil diunduh!', 'success');
       } catch (err) {
         console.error('Rekap PDF Error:', err);
-        showToast('Gagal mengunduh PDF Rekap.', 'error');
+        showToast('Gagal membuat file PDF rekap.', 'error');
       } finally {
         btn.disabled = false;
         btn.innerHTML = origHtml;
+      }
+    }
+
+    async function saveMasterSettings() {
+      masterData.kementerian = document.getElementById('set-kementerian').value.trim() || DEFAULT_MASTER_DATA.kementerian;
+      masterData.kabupaten = document.getElementById('set-kabupaten').value.trim() || DEFAULT_MASTER_DATA.kabupaten;
+      masterData.namaKua = document.getElementById('set-nama-kua').value.trim() || DEFAULT_MASTER_DATA.namaKua;
+      masterData.kodeKua = document.getElementById('set-kode-kua').value.trim() || DEFAULT_MASTER_DATA.kodeKua;
+      masterData.alamat = document.getElementById('set-alamat').value.trim() || DEFAULT_MASTER_DATA.alamat;
+      masterData.email = document.getElementById('set-email').value.trim() || DEFAULT_MASTER_DATA.email;
+      masterData.tempat = document.getElementById('set-tempat').value.trim() || DEFAULT_MASTER_DATA.tempat;
+      masterData.kepalaNama = document.getElementById('set-kepala-nama').value.trim() || DEFAULT_MASTER_DATA.kepalaNama;
+      masterData.kepalaNip = document.getElementById('set-kepala-nip').value.trim() || DEFAULT_MASTER_DATA.kepalaNip;
+      const newNextUrut = document.getElementById('set-next-urut').value.trim() || '001';
+      masterData.nextUrut = newNextUrut;
+      const activeYear = String(parseDateDDMMYYYY(document.getElementById('surat-tanggal')?.value).getFullYear());
+      if (!masterData.nextUrutByYear) masterData.nextUrutByYear = {};
+      masterData.nextUrutByYear[activeYear] = newNextUrut;
+
+      const rawWebhook = document.getElementById('set-gdrive-webhook')?.value || masterData.gdriveWebhookUrl || DEFAULT_GDRIVE_WEBHOOK_URL;
+      const normalizedWebhook = normalizeAppsScriptUrl(rawWebhook);
+      masterData.gdriveWebhookUrl = isValidAppsScriptExecUrl(normalizedWebhook) ? normalizedWebhook : DEFAULT_GDRIVE_WEBHOOK_URL;
+      syncWebhookInputs(masterData.gdriveWebhookUrl);
+
+      document.getElementById('num-urut').value = masterData.nextUrut;
+      buildNomorSurat();
+      populateLckbPegawaiDropdown();
+      renderArchiveTable();
+      renderRekapPreview();
+      renderLckbPreview();
+
+      // Simpan ke penyimpanan lokal dan langsung kirim berkas JSON lengkap ke Google Drive
+      saveStorage(false);
+      if (isValidAppsScriptExecUrl(masterData.gdriveWebhookUrl)) {
+        await pushToGoogleDrive(false);
+      } else {
+        showToast('Pengaturan Master KUA berhasil disimpan secara lokal!', 'success');
       }
     }
 
@@ -6302,6 +6381,9 @@
     }
 
     async function pushToGoogleDrive(silent = false) {
+      if (silent && !isInitialCloudSyncDone) {
+        return;
+      }
       const url = getActiveWebhookUrl();
       if (!isValidAppsScriptExecUrl(url)) {
         if (!silent) showToast('Harap masukkan URL Google Apps Script Web App (/exec) yang valid terlebih dahulu.', 'error');
@@ -6416,8 +6498,15 @@
           const mergedMaster = {
             ...DEFAULT_MASTER_DATA,
             ...remote.masterData,
-            nextUrutByYear: remote.masterData.nextUrutByYear || { '2026': remote.masterData.nextUrut || '067' },
-            gdriveFolderId: '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld',
+            nextUrutByYear: {
+              ...(DEFAULT_MASTER_DATA.nextUrutByYear || {}),
+              ...(remote.masterData.nextUrutByYear || {}),
+              ...(remote.masterData.nextUrut ? { [String(new Date().getFullYear())]: remote.masterData.nextUrut } : {})
+            },
+            pegawai: Array.isArray(remote.masterData.pegawai) && remote.masterData.pegawai.length > 0
+              ? remote.masterData.pegawai
+              : masterData.pegawai,
+            gdriveFolderId: remote.masterData.gdriveFolderId || '11fRYDMDyZJq0IS6sFpez5NkdhRWV4Gld',
             gdriveWebhookUrl: url
           };
           if (!mergedMaster.namaKua || !mergedMaster.kementerian) {
@@ -6435,13 +6524,21 @@
           masterData.customLogoBase64 = json.logoFromDrive;
         }
         if (remote) {
-          if (Array.isArray(remote.archiveList)) archiveList = remote.archiveList;
-          if (Array.isArray(remote.suratMasukList)) suratMasukList = remote.suratMasukList;
-          if (Array.isArray(remote.bukuTamuList)) bukuTamuList = remote.bukuTamuList;
-          if (remote.lckbSavedProfiles && typeof remote.lckbSavedProfiles === 'object') {
-            lckbSavedProfiles = remote.lckbSavedProfiles;
+          if (Array.isArray(remote.archiveList)) {
+            archiveList = mergeByIdKeepLatest(archiveList, remote.archiveList);
           }
-          if (Array.isArray(remote.lckbArchiveList)) lckbArchiveList = remote.lckbArchiveList;
+          if (Array.isArray(remote.suratMasukList)) {
+            suratMasukList = mergeByIdKeepLatest(suratMasukList, remote.suratMasukList);
+          }
+          if (Array.isArray(remote.bukuTamuList)) {
+            bukuTamuList = mergeByIdKeepLatest(bukuTamuList, remote.bukuTamuList);
+          }
+          if (remote.lckbSavedProfiles && typeof remote.lckbSavedProfiles === 'object') {
+            lckbSavedProfiles = { ...lckbSavedProfiles, ...remote.lckbSavedProfiles };
+          }
+          if (Array.isArray(remote.lckbArchiveList)) {
+            lckbArchiveList = mergeByIdKeepLatest(lckbArchiveList, remote.lckbArchiveList);
+          }
         }
 
         const currentYr = parseDateDDMMYYYY(document.getElementById('surat-tanggal')?.value).getFullYear();
@@ -6451,6 +6548,8 @@
         populateMasterSettingsUI();
         populateLckbPegawaiDropdown();
         buildNomorSurat();
+        renderDynamicForm();
+        renderPreview();
         renderArchiveTable();
         renderSuratMasukTable();
         renderBukuTamuTable();
