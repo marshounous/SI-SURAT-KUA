@@ -3981,7 +3981,24 @@
           const tteBox = tteMode === 'srikandi'
             ? `<div style="height:88px; display:flex; align-items:center; justify-content:flex-start; padding-left:32px; color:#475569; font-size:10pt;">${ttePlaceholder}</div>`
             : `<div style="height:76px;"></div>`;
-          const qrDataUrl = generateMasjidQrDataUrl(formData.nomorIdMasjid, formData.namaMasjid);
+          let qrDataUrl = '';
+
+if (typeof generateMasjidQrDataUrl === 'function') {
+  qrDataUrl = generateMasjidQrDataUrl(
+    formData.nomorIdMasjid,
+    formData.namaMasjid
+  );
+} else if (typeof qrcode === 'function') {
+  const qrText = `${formData.nomorIdMasjid || ''} | ${formData.namaMasjid || ''}`;
+  const qr = qrcode(0, 'M');
+
+  qr.addData(qrText);
+  qr.make();
+
+  qrDataUrl = qr.createDataURL(4, 0);
+} else {
+  console.error('Library qrcode-generator tidak tersedia');
+}
 
           bodyHtml = `
             ${getKopSuratHTML()}
